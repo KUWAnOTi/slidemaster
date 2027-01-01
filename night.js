@@ -140,15 +140,15 @@ function sprite(x,y,rows,colors){
 sprite(416,231,[
  '....#######',
  '..##wwbwwww##',
- '.#wwwwbbwwwwl#',
- '#wwwwbgbwwwwll#',
- '#wwwwwbgbwwwlll#',
- '#wwwwwbbbwwwllll#',
- '#wwwwwwwwwwwlllls#',
+ '.#wwwwbbwwwll#',
+ '#wwwwbgbwwwlll#',
+ '#wwwwwbgbwwllll#',
+ '#wwwwwbbbwwlllll#',
  '#wwwwwwwwwwllllls#',
- '.#wwwwwwwwllllllss#',
+ '#wwwwwwwwllllllls#',
  '.#wwwwwwllllllllss#',
- '..#wwllllllllllsssd#',
+ '.#wwwwllllllllllss#',
+ '..#llllllllllllsssd#',
  '..#lllllllllllssssd#',
  '...#llllllllssssssd#',
  '....#llllsssssssdd#',
@@ -194,10 +194,15 @@ oval(255,222,4,5,'#fff0c5')
 line(257,218,254,222,'#d07c43');line(254,222,254,226,'#d07c43')
 // Potted plant with tapered leaves, a soil lip and glazed ceramic.
 const px=Math.min(445,Math.max(439,right-18))
-oval(px+3,227,21,4,'#2b1c36');oval(px,226,12,2,ink)
+for(const [j,r] of [10,16,19,21,21,19,16,10].entries())box(px+3-r,223+j,2*r+1,1,'#2b1c36')
+box(px-10,226,21,2,ink)
 vessel(px,206,226,14,10,['#413757','#665486','#8b78ab','#b4a1cb','#e8cfda'])
-oval(px,205,15,4,ink);oval(px,205,14,3,'#d9bfd2')
-oval(px,205,12,2,'#51334a')
+for(const [j,r] of [8,13,15,15,15,13,8].entries()){
+ box(px-r,202+j,2*r+1,1,ink)
+ if(j>0&&j<6)box(px-r+1,202+j,2*r-1,1,'#d9bfd2')
+}
+box(px-10,204,21,3,'#51334a')
+box(px-12,205,25,1,'#51334a')
 for(const [dx,h,bend,w] of [[-13,34,7,4],[5,43,-6,4],[17,31,-1,4],[-21,21,0,4],[22,17,0,4],[-4,29,4,5],[11,22,-4,4],[-11,15,0,3]]){
  for(let j=0;j<h;j++){
   const t=j/h,mid=px+Math.round(dx*t+bend*Math.sin(t*Math.PI))
@@ -209,7 +214,7 @@ for(const [dx,h,bend,w] of [[-13,34,7,4],[5,43,-6,4],[17,31,-1,4],[-21,21,0,4],[
   if(t>.44)box(mid-r,y,1,1,'#a2dda1')
  }
 }
-box(px-11,208,22,1,'#ded1df');box(px-12,209,24,1,'#665481')
+box(px-12,209,25,1,'#665481')
 if(stacked){
  const fade=c.createLinearGradient(0,0,0,94)
  fade.addColorStop(0,'#101229')
