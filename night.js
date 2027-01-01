@@ -124,30 +124,33 @@ rows.forEach((row,j)=>{
   x+=w
  })
 })
-// Shallow shell: the cable leaves the far end, the palm rest faces the viewer.
-line(419,235,414,229,'#241b31');line(414,229,410,221,'#241b31')
+// Rounded shell: the cable leaves the far end, the palm rest faces the viewer.
+line(422,232,414,229,'#241b31');line(414,229,410,221,'#241b31')
 line(410,221,411,215,'#241b31')
-oval(428,246,15,3,'#2a1b33')
+oval(427,247,12,3,'#2a1b33')
 function sprite(x,y,rows,colors){
  rows.forEach((row,j)=>[...row].forEach((key,i)=>{
   if(colors[key])box(x+i,y+j,1,1,colors[key])
  }))
 }
-sprite(414,233,[
+sprite(416,231,[
  '....#######',
- '..##wwwbwww###',
- '.#wwwwwbwwwwww##',
- '#wwwwwwbbwwwwwww##',
- '#wwwwwbgbwwwwwwwww#',
- '#wlllllbbwwwwwwllls#',
- '.#wlllsllbblllllllss#',
- '.#lllslllllbblllllsss#',
- '..#lsllllllllllllssssd#',
- '...#lllllllllllssssddd#',
- '....#sslllllssssssdddd#',
- '.....##ssssssssdddddd#',
- '.......##dddddddddd##',
- '.........##########'
+ '..##wwbwwww##',
+ '.#wwwwbbwwwww#',
+ '#wwwwbgbwwwwww#',
+ '#wwwwwbgbwwwwww#',
+ '#wwwwwbbbwwwwlll#',
+ '#wlllllssllllllls#',
+ '#llllllwwwwllllls#',
+ '.#lllwwwwwwwllllss#',
+ '.#llwwwwwwwwllllss#',
+ '..#llwwwwwwlllllssd#',
+ '..#slllllllllllsssd#',
+ '...#sslllllllssssdd#',
+ '....#sssssssssssdd#',
+ '.....##ssssssdddd#',
+ '.......##dddddd##',
+ '.........######'
 ],{'#':ink,w:'#f5e8d6',l:'#c2bfd0',s:'#8987a8',d:'#524f72',b:'#544f70',g:gold})
 // Stoneware cup, handle, coffee and steam.
 oval(254,236,23,4,'#2d1c32');oval(257,235,13,2,ink)
