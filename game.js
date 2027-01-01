@@ -1,45 +1,103 @@
 const $=s=>document.querySelector(s)
-const deck=[
+const proposal=[
  ['駅前に、朝のカフェを。','新店舗オープン計画　｜　企画チーム'],
  ['朝の駅前には、空白がある','近隣のカフェは、ほとんどが朝9時開店。\n通勤前の一杯を求める人に、居場所がない。'],
  ['朝7時、改札から徒歩1分','01　注文から90秒で提供\n02　片手で食べられる朝食セット\n03　事前注文で待ち時間を短縮'],
  ['開店までの3か月','4月　物件の契約と内装設計\n5月　スタッフ採用とメニュー開発\n6月　試験営業を経てグランドオープン'],
  ['まずは、1週間の試験出店へ','目標は、朝の2時間で100杯。\n利用者の声を集め、出店計画を磨きます。']
 ]
-const tasks=[]
-function add(page,label,keys,action){
- tasks.push({page,label,keys:keys.split(' '),action})
+const levels=[
+ {name:'提案スライド',stamp:'23:00',limit:180,format:'slides',pages:proposal,
+ chapter:'明日の朝、君が発表だ。',
+ scene:'終電まであと少し。パソコンを閉じかけた瞬間、店長からメッセージが届いた。',
+ message:'「駅前の空き店舗、明朝の会議で借り手が決まるって。例の朝カフェの案、出してみない？」'},
+ {name:'告知ポスター',stamp:'00:15',limit:120,format:'poster',
+ chapter:'駅前で、足を止めてもらえ。',
+ scene:'提案書を送ると、店長からすぐに返信が来た。どうやら、もう一仕事あるらしい。',
+ message:'「会議で店の雰囲気も見せたいな。駅に貼る開店告知と、店頭のメニュー、両方お願い！」',
+ pages:[
+ ['朝7時、駅前で。','MORNING COFFEE','6月1日　試験オープン','東口から徒歩1分　｜　7:00 – 10:00'],
+ ['焼きたての朝。','TOAST & COFFEE','厚切りトーストと深煎りコーヒー','朝限定セット　税込 550円']
+ ]},
+ {name:'配布資料',stamp:'02:40',limit:150,format:'handout',
+ chapter:'最後に、手元に残る一冊を。',
+ scene:'プリンターの横に、店長が残した走り書きを見つけた。会議には商店街の人たちも来るらしい。',
+ message:'「質問が出そうな数字と運営の流れをまとめておいて。朝一番で、参加者に配ろう」',
+ pages:[
+ ['出店のねらい','01　駅前の朝を変える','朝9時より前に開く店が少ない東口。通勤途中に立ち寄れる小さなカフェを、まずは1週間だけ開きます。','営業時間　7:00 – 10:00'],
+ ['試験営業の目標','02　何を測るか','最初の2時間で100杯が目標です。30分ごとの注文数と待ち時間を記録し、混み合う時間帯を調べます。','提供時間　1杯あたり90秒以内'],
+ ['運営スケジュール','03　開店までの準備','4月に物件を決め、5月は採用と試作へ。6月の試験営業後、来店者の声と販売数から本出店を判断します。','次回会議　6月10日　午前9時']
+ ]}
+]
+$('#os').selectedIndex=/Mac|iPhone|iPad/.test(navigator.platform)?1:0
+let level,mac,deck,tasks,stageNo
+function story(n){
+ stageNo=n
+ level=levels[n]
+ deck=level.pages
+ $('#title').hidden=$('#game').hidden=true
+ $('#intro').hidden=$('#story').hidden=$('#home').hidden=false
+ $('#stamp').textContent=level.stamp+'　 /　 STAGE 0'+(n+1)
+ $('#chapter').textContent=level.chapter
+ $('#scene').textContent=level.scene
+ $('#message').textContent=level.message
+ $('#quota').textContent=level.name+'　'+deck.length+'枚　 /　 '+level.limit+'秒'
+ document.activeElement.blur()
 }
-add(-1,'スライドマスターを開こう','Alt W M','master')
-add(-1,'共通ヘッダーを太字にしよう','Ctrl+B','bold')
-add(-1,'設定を確定して編集画面へ','Enter','apply')
-add(0,'レイアウトの一覧を開こう','Alt H L','layout')
-add(0,'「タイトル スライド」を選ぼう','Enter','cover')
-deck.forEach(([title,body],i)=>{
- if(i)add(i,'新しいスライドを追加しよう','Ctrl+M','new')
- add(i,'タイトルを入力しよう','type','title')
- add(i,'タイトルをすべて選択しよう','Ctrl+A','select')
- add(i,'タイトルを太字にしよう','Ctrl+B','bold')
- add(i,'テキスト編集を抜けよう','Esc','exit')
- add(i,'次のボックスへ移動しよう','Tab','next')
- add(i,i?'本文を入力しよう':'サブタイトルを入力しよう','type','body')
-})
+function buildTasks(){
+ tasks=[]
+ function add(page,label,keys,action,field){
+  tasks.push({page,label,keys:keys.split(' '),action,field})
+ }
+ const mod=mac?'⌘':'Ctrl'
+ if(!stageNo){
+  add(0,'スライドマスターを開こう',mac?'⌘+⌥+1':'Alt W M','master')
+  add(0,'共通ヘッダーを太字にしよう',mod+'+B','bold')
+  add(0,'通常表示に戻ろう',mac?'⌘+1':'Enter','apply')
+  add(0,mac?'「ホーム」からレイアウトを開こう':'レイアウトの一覧を開こう',mac?'Enter':'Alt H L','layout')
+  add(0,'「タイトル スライド」を選ぼう','Enter','cover')
+ }
+ deck.forEach((page,i)=>{
+  if(i)add(i,'新しいスライドを追加しよう',mac?'⌘+⇧+N':'Ctrl+M','new')
+  const names=stageNo===1?['キャッチコピー','英字ロゴ','告知文','店舗情報']:stageNo===2?['タイトル','小見出し','本文','重要事項']:['タイトル',i?'本文':'サブタイトル']
+  page.forEach((_,field)=>{
+   const name=names[field]
+   if(field){
+    add(i,'テキスト編集を抜けよう','Esc','exit')
+    add(i,'次のボックスへ移動しよう','Tab','next')
+   }
+   add(i,name+'を入力しよう','type','type',field)
+   if(!field||stageNo===1||stageNo===2&&field!==2){
+    add(i,name+'をすべて選択しよう',mod+'+A','select',field)
+    if(!field||stageNo===2&&field===1)add(i,name+'を太字にしよう',mod+'+B','bold',field)
+    if(stageNo===1){
+     add(i,name+'を中央揃えにしよう',mod+'+E','center',field)
+     if(field===1)add(i,'英字ロゴを斜体にしよう',mod+'+I','italic',field)
+    }
+    if(stageNo===2&&field===3)add(i,'重要事項に下線を引こう',mod+'+U','underline',field)
+   }
+  })
+ })
+}
 let index,part,slides,started,paused,elapsed,miss,hints,reveal,finished,review,master,layout,selected,headingBold
 const current=()=>tasks[index]
-const blank=()=>({title:'',body:'',bold:false})
+const blank=()=>({fields:deck[0].map(()=>({text:''}))})
 function start(){
+ mac=$('#os').selectedIndex===1
+ buildTasks()
+ $('#game').dataset.format=level.format
  index=part=miss=hints=elapsed=0
  slides=[blank()]
  headingBold=finished=reveal=layout=selected=master=false
  started=performance.now()
- $('#intro').hidden=true
+ $('#intro').hidden=$('#story').hidden=true
  $('#game').hidden=$('#home').hidden=false
  document.activeElement.blur()
  draw()
 }
 function clock(){
  if(!$('#game').hidden&&!finished&&!$('dialog').open)elapsed=performance.now()-started
- const left=180-Math.floor(elapsed/1000)
+ const left=level.limit-Math.floor(elapsed/1000)
  $('time').textContent=left>0?String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'):'時間外練習'
  $('time').className=left<=30?'warn':''
 }
@@ -55,34 +113,41 @@ function graphic(i){
  return i?`<svg viewBox="0 0 120 120" aria-hidden="true">${art[i]}</svg>`:''
 }
 function slide(s,i,editing=false){
- const action=editing?current()?.action:''
- const field=k=>action===k?' edit':''
+ const field=j=>{
+  const data=s.fields[j]
+  const active=editing&&current()?.field===j
+  const styles=['bold','center','italic','underline'].filter(k=>data[k]).join(' ')
+  return `<div class="field f${j} ${styles} ${active&&!selected?'edit':''}"><span class="${active&&selected?'selected':''}">${data.text}</span></div>`
+ }
+ if(stageNo===1)return `<div class="print promo p${i}"><small>STATION EAST　 /　 0${i+1}</small>${field(0)}${graphic(2)}${field(1)}${field(2)}${field(3)}</div>`
+ if(stageNo===2)return `<div class="print notes"><small>MORNING COFFEE　 /　 0${i+1}</small>${field(0)}${field(1)}${field(2)}${field(3)}<footer>MEMO</footer></div>`
  return `<div class="sheet ${i===0&&s.cover?'cover':''}">
- <small style="font-weight:${(master||{}).bold||headingBold?900:400};${master&&!master.bold?'background:#ffdc99':''}">MORNING COFFEE　 /　 PROJECT PLAN</small>
- <div class="title${field('title')}" style="font-weight:${!master&&s.bold?900:400}"><span style="background:${editing&&selected?'#6599ff88':'transparent'}">${s.title}</span></div>
- <div class="body${field('body')}">${s.body}</div>${graphic(i)}<footer>0${i+1}　/　05</footer></div>`
+ <small style="font-weight:${headingBold?900:400}">MORNING COFFEE　 /　 PROJECT PLAN</small>
+ ${field(0)}${field(1)}${graphic(i)}<footer>0${i+1}　/　05</footer></div>`
 }
 function draw(){
  clock()
  $('#game').classList.toggle('finished',finished)
  const task=current(),i=finished?review:slides.length-1
- $('#stage').textContent=finished?'資料完成':index<5?'初期設定':i===0?'表紙':('スライド '+(i+1))
- $('#count').textContent=slides.filter(s=>s.complete).length+' / 5 枚'
+ $('#stage').textContent='0'+(stageNo+1)+'　'+level.name
+ $('#count').textContent=slides.filter(s=>s.complete).length+' / '+deck.length+' 枚'
  $('progress').max=tasks.length
  $('progress').value=index
- $('#bar').innerHTML='<b>企画提案.pptx</b>'+(master?'スライドマスター':part&&task?.keys[1]==='W'?'表示　 ›　 マスター表示':part&&task?.keys[1]==='H'?'ホーム　 ›　 レイアウト':'ホーム　　挿入　　デザイン　　表示')
+ $('#bar').innerHTML='<b>'+level.name+'.pptx</b>'+(master?'スライドマスター':part&&task?.keys[1]==='W'?'表示　 ›　 マスター表示':part&&task?.keys[1]==='H'?'ホーム　 ›　 レイアウト':'ホーム　　挿入　　デザイン　　表示')
  $('aside').innerHTML=slides.map((s,j)=>`<div class="slide ${j===i?'active':''}">${slide(s,j)}</div>`).join('')
  const paper=$('#paper')
  paper.className='slide'
- if(master)paper.innerHTML=slide(master,0)
+ if(master)paper.innerHTML=`<div class="sheet"><small style="font-weight:${master.bold?900:400}" class="selected">MORNING COFFEE　 /　 PROJECT PLAN</small><div class="title">スライドマスター</div><div class="body">共通の書式を設定します</div></div>`
  else if(layout)paper.innerHTML='<div class="sheet"><small>レイアウト</small><div class="title edit">タイトル スライド</div><div class="body">タイトルとコンテンツ<br>白紙</div></div>'
- else if(index===0)paper.innerHTML='<div class="sheet"><div class="title">新しいプレゼンテーション</div><div class="body">マスターは未設定です</div></div>'
+ else if(!stageNo&&index===0)paper.innerHTML='<div class="sheet"><div class="title">新しいプレゼンテーション</div><div class="body">マスターは未設定です</div></div>'
  else paper.innerHTML=slide(slides[i],i,!finished)
  if(finished)return result()
  const typing=task.keys[0]==='type',hide=$('#hard').checked&&!reveal&&!typing
  let tip=typing?'好きな文字を連打すると、自動で文章に変わります':task.keys.length>1?'左から順番に押す（Alt は押して離す）':task.keys[0].includes('+')?'＋ は同時押し':'表示されたキーを押す'
- if(task.action==='apply')tip='ゲーム内の確定操作です'
- const keys=task.keys.map((key,j)=>`<button class="${j<part?'done':''}" ${j!==part?'disabled':''}>${typing?'文字入力　'+slides[i][task.action].length+' / '+deck[i][task.action==='title'?0:1].length:key.replace('+',' + ')}</button>`).join(' → ')
+ if(task.action==='apply'&&!mac||task.action==='layout'&&mac)tip='ゲーム内のメニュー操作です'
+ if(mac&&['new','master','apply'].includes(task.action))tip='ブラウザと競合するため、画面のキーをクリック推奨'
+ if(mac&&task.action==='new')tip='新規ウィンドウが開く場合は画面のキーをクリック'
+ const keys=task.keys.map((key,j)=>`<button class="${j<part?'done':''}" ${j!==part?'disabled':''}>${typing?'文字入力　'+slides[i].fields[task.field].text.length+' / '+deck[i][task.field].length:key.replaceAll('+',' + ')}</button>`).join(' → ')
  $('#prompt').innerHTML=`<h2>${task.label}</h2><div class="keys">${hide?'<button>ヒントを見る</button>':keys}</div><p>${hide?'覚えたキーを押してみよう':tip}</p>`
  $('.keys button:not(:disabled)').onclick=()=>{
  if(hide){reveal=true;hints++;draw()}else input(task.keys[part])
@@ -104,53 +169,69 @@ function input(key){
  case 'cover':layout=false;s.cover=true;break
  case 'new':slides.push(blank());break
  case 'select':selected=true;break
- case 'bold':(master||s).bold=true;break
+ case 'bold':case 'center':case 'italic':case 'underline':
+  if(master)master.bold=true
+  else s.fields[t.field][t.action]=true
+  break
  case 'exit':selected=false;break
- case 'title':case 'body':{
- const k=t.action,target=deck[t.page][k==='title'?0:1]
- s[k]=target.slice(0,s[k].length+(k==='title'?2:4))
- if(s[k]!==target)return draw()
- if(k==='body')s.complete=true
- break
+ case 'type':{
+  const field=s.fields[t.field],target=deck[t.page][t.field]
+  field.text=target.slice(0,field.text.length+(stageNo===1?1:stageNo===2?2:t.field?4:2))
+  if(field.text!==target)return draw()
+  break
  }
  }
+ if(tasks[index+1]?.page!==t.page){s.complete=true;selected=false}
  reveal=false
  if(++index===tasks.length){
  clock();finished=true;review=slides.length-1
  }
  draw()
 }
+function advance(){
+ if(stageNo+1<levels.length)story(stageNo+1)
+ else home()
+}
 function result(){
- $('#prompt').innerHTML=`<h2>${elapsed<180000?'CLEAR!　プレゼンに間に合った！':'CLEAR!　時間外で完成。次は3分以内に挑戦しよう'}</h2>
- <p>所要時間 ${(elapsed/1000).toFixed(1)} 秒　｜　ミス ${miss} 回　｜　${$('#hard').checked?'ヒント '+hints+' 回':'ガイドあり'}</p>
- <div class="result">${slides.map((_,i)=>`<button data-page="${i}" ${i===review?'disabled':''}>${i+1}</button>`).join('')}</div>
- <button class="primary" id="retry">もう一度　Enter</button>`
+ const last=stageNo===levels.length-1
+ $('#prompt').innerHTML=`<h2>${last?'朝9時。会議室にコーヒーの香りが広がる。':level.name+' 完成！'}</h2>
+ <p>${elapsed<level.limit*1000?'時間内クリア':'時間外で完成'}　${(elapsed/1000).toFixed(1)} 秒　｜　ミス ${miss} 回　｜　${$('#hard').checked?'ヒント '+hints+' 回':'ガイドあり'}</p>
+ <div class="result">${slides.map((_,i)=>`<button data-page="${i}" ${i===review?'disabled':''}>${i+1}</button>`).join('')}<button id="retry">再挑戦</button>
+ <button class="primary" id="advance">${last?'タイトルへ':'次のステージへ'}　Enter</button></div>`
  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{review=Number(b.dataset.page);draw()})
  $('#retry').onclick=start
+ $('#advance').onclick=advance
 }
-$('#start').onclick=start
-$('#home').onclick=()=>{
- $('#game').hidden=$('#home').hidden=true
- $('#intro').hidden=false
+$('#start').onclick=()=>story($('#level').selectedIndex)
+$('#go').onclick=start
+$('#home').onclick=home
+function home(){
+ $('#game').hidden=$('#home').hidden=$('#story').hidden=true
+ $('#intro').hidden=$('#title').hidden=false
  document.activeElement.blur()
 }
 $('#help').onclick=()=>{paused=performance.now();$('dialog').showModal()}
 $('dialog').onclose=()=>{started+=performance.now()-paused;document.activeElement.blur()}
 document.addEventListener('keydown',e=>{
- if($('dialog').open||e.metaKey)return
+ if($('dialog').open)return
  const k=e.key
  if(!$('#intro').hidden||finished){
- if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}
- return
+  if(k==='Enter'&&!e.repeat&&!document.activeElement.matches('button,select')){
+   e.preventDefault()
+   if(!$('#title').hidden)story($('#level').selectedIndex)
+   else if(!$('#story').hidden)start()
+   else advance()
+  }
+  return
  }
- if(['Control','Shift','CapsLock'].includes(k))return
- const letter=/^Key[A-Z]$/.test(e.code)?e.code.slice(-1):k
- if(e.ctrlKey&&!['A','B','M'].includes(letter))return
- if(e.altKey&&!['Alt','W','M','H','L'].includes(letter))return
- if(k.startsWith('F')&&k.length>1&&/^F\d+$/.test(k))return
+ if(['Control','Shift','Meta','CapsLock'].includes(k)||mac&&k==='Alt')return
+ const letter=/^(Key[A-Z]|Digit[0-9])$/.test(e.code)?e.code.at(-1):k
+ const combo=[e.metaKey&&'⌘',e.ctrlKey&&'Ctrl',e.altKey&&mac&&'⌥',e.shiftKey&&'⇧',letter].filter(Boolean).join('+')
+ if((e.ctrlKey||e.metaKey)&&!tasks.some(t=>t.keys.includes(combo)))return
+ if(!mac&&e.altKey&&!['Alt','W','M','H','L'].includes(letter))return
+ if(/^F\d+$/.test(k))return
  e.preventDefault()
- if(e.repeat||e.isComposing&&current().keys[0]!=='type')return
- const typing=current().keys[0]==='type'
- if(typing&&!e.ctrlKey&&!e.altKey&&(k.length===1||/^Key|^Digit/.test(e.code)))input('type')
- else input(e.ctrlKey?'Ctrl+'+letter:k==='Escape'?'Esc':letter)
+ if(e.repeat)return
+ if(current().action==='type'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(k.length===1||/^Key|^Digit/.test(e.code)))input('type')
+ else input(k==='Escape'?'Esc':combo)
 })

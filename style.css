@@ -28,8 +28,8 @@ aside{width:14%;display:grid;gap:8px}
 .sheet{padding:6cqw 7cqw;font-size:4.6cqw;height:100%;background:linear-gradient(90deg,#ff6844 1.5%,transparent 1.5%)}
 .sheet small,.sheet footer{font:bold 1.9cqw monospace;letter-spacing:.1em;color:#dd492b}
 .sheet footer{position:absolute;bottom:4cqw;right:6cqw}
-.title{margin:3cqw 0;font-weight:400}.body{font-size:3cqw;white-space:pre-line;line-height:1.9}
-.cover{background:#202855;color:white}.cover .title{font-size:6cqw;margin-top:8cqw}.cover small,.cover footer{color:#ffce56}
+.f0{margin:3cqw 0;font-weight:400}.f1{font-size:3cqw;white-space:pre-line;line-height:1.9}
+.cover{background:#202855;color:white}.cover .f0{font-size:6cqw;margin-top:8cqw}.cover small,.cover footer{color:#ffce56}
 .cover:after{content:"";position:absolute;right:-11cqw;top:-8cqw;width:34cqw;height:34cqw;border:7cqw solid coral;border-radius:50%}
 .edit{outline:.3cqw dashed #f48d41;min-height:6cqw}.edit:after{content:"▏";color:coral}
 #prompt{padding:1.8vh 0}h2{margin:0 0 12px;font-size:clamp(18px,2.6vh,26px)}
@@ -44,7 +44,7 @@ canvas{width:200%;height:auto;right:0;bottom:0;mask-image:linear-gradient(transp
 #game{margin-top:5vh}aside{display:none}#paper{width:100%}#bar,.status{font-size:12px}
 #prompt{padding-top:4vh}.keys{gap:7px}.keys button{font-size:17px}
 }.sheet svg{position:absolute;right:5cqw;bottom:11cqw;width:17cqw}
-.sheet:not(.cover) .body{font-size:2.65cqw;max-width:69cqw}
+.sheet:not(.cover) .f1{font-size:2.65cqw;max-width:69cqw}
 .finished #paper{width:64%}
 .finished aside{width:11%}
 @media(max-height:730px) and (min-width:761px){
@@ -56,4 +56,43 @@ canvas{width:200%;height:auto;right:0;bottom:0;mask-image:linear-gradient(transp
 @media(max-width:760px){.finished #paper{width:100%}}
 @media(max-width:760px) and (orientation:portrait){
  canvas{max-height:52%;width:190%}
+}
+
+.sheet .title{margin:4cqw 0}.sheet .body{font-size:3cqw}
+.options{display:flex;gap:8px;margin:0 0 12px}
+select{background:#1d2240;border:1px solid #666d95;border-radius:5px;color:inherit;padding:7px;font:inherit;font-size:.83em}
+#story{width:min(39%,520px)}#story h2{font-size:1.65em;margin:1em 0}
+#message{margin:1em 0;padding:1em;background:#222746;border-left:4px solid coral}
+#quota{color:var(--gold)}
+.field{white-space:pre-line}.field.bold{font-weight:900}.center{text-align:center}.italic{font-style:italic}.underline{text-decoration:underline}.selected{background:#6599ff66}
+#game:not([data-format=slides]) .slide{aspect-ratio:210/297}
+#game:not([data-format=slides]) #paper{width:min(68%,43vh)}
+#game.finished:not([data-format=slides]) #paper{width:min(58%,34vh)}
+#game:not([data-format=slides]) aside{width:min(17%,12vh)}
+.print{padding:7cqw;height:100%;font-size:5cqw}
+.print small{font:700 3.6cqw monospace;letter-spacing:.12em}
+.promo{background:#ffca57;color:#202855;border:3cqw solid #f46d3b}
+.promo.p1{background:#ffe4bc;color:#743621;border-color:#953e31}
+.promo .f0{font-size:9cqw;margin:9cqw 0 3cqw}
+.promo svg{display:block;width:44cqw;margin:0 auto}
+.promo .f1{font-size:6cqw;margin:2cqw 0 8cqw}
+.promo .f2{padding-top:4cqw;border-top:1cqw solid;margin-bottom:4cqw;font-size:4.5cqw}
+.promo .f3{font-size:4cqw}
+.notes{border-top:4cqw solid #21615e}
+.notes small,.notes .f1{color:#21615e}
+.notes .f0{font-size:8cqw;margin:7cqw 0}
+.notes .f1{font-size:5.6cqw;border-bottom:.6cqw solid;padding-bottom:2cqw}
+.notes .f2{margin:5cqw 0;line-height:1.7;font-size:4.6cqw}
+.notes .f3{padding:3cqw;background:#ddede7;font-size:4.5cqw}
+.notes footer{font:3cqw monospace;position:absolute;bottom:5cqw;width:85%;height:18cqw;background:repeating-linear-gradient(transparent 0 8cqw,#aaa 8cqw 8.3cqw)}
+@media(max-width:760px){#story{width:84%}.options{font-size:14px}#intro{min-height:780px}}
+
+#game.finished:not([data-format=slides]) aside{width:min(14%,9vh)}
+.result{align-items:center;margin:4px}
+#prompt .primary{padding:.6em 1em}
+.finished #prompt{padding:1vh 0}
+@media(min-width:761px){
+ #game.finished:not([data-format=slides]) #paper{width:31vh}
+ #game:not(.finished):not([data-format=slides]) #paper{width:37vh}
+ #game:not([data-format=slides]) aside{width:10vh}
 }

@@ -5,11 +5,19 @@
 <header><strong><i>▥</i> SLIDE MASTER</strong><nav><button id="help">？　遊び方</button><button id="home" hidden>タイトルへ</button></nav></header>
 <main id="intro">
 <canvas width="480" height="270" aria-hidden="true"></canvas>
-<section><div class="tag">●　23:00　 /　 プレゼン前夜</div>
+<section id="title"><div class="tag">●　23:00　 /　 プレゼン前夜</div>
 <h1>SLIDE<br><span>MASTER</span></h1>
 <p>明日の朝は、運命のプレゼン。<br>ショートカットを駆使して、<br>制限時間内に資料を仕上げよう！</p>
 <button class="primary" id="start">▶　ゲームスタート　 <kbd>Enter</kbd></button>
+<div class="options"><select id="os" aria-label="操作環境"><option>Windows</option><option>Mac</option></select>
+<select id="level" aria-label="開始ステージ"><option>01　提案スライド</option><option>02　告知ポスター</option><option>03　配布資料</option></select></div>
 <label><input type="checkbox" id="hard"> キーのヒントを隠す</label>
+</section>
+<section id="story" hidden>
+<div class="tag" id="stamp"></div><h2 id="chapter"></h2>
+<p id="scene"></p><p id="message"></p>
+<div id="quota"></div>
+<button class="primary" id="go">▶　作業を始める　 <kbd>Enter</kbd></button>
 </section></main>
 <main id="game" hidden>
 <div class="status"><b id="stage"></b><span id="count"></span><time></time></div>
@@ -18,8 +26,8 @@
 <section id="prompt" aria-live="polite"></section>
 </main>
 <dialog><form method="dialog"><h2>遊び方</h2>
-<p>制限時間は3分。マスターを設定し、表紙から全5枚を完成させよう。時間を過ぎても練習を続けられます。</p>
+<p>全3ステージ。提案スライド5枚、ポスター2枚、配布資料3ページを順に仕上げよう。タイトル画面から好きなステージを選べます。時間を過ぎても練習を続けられます。</p>
 <p><kbd>→</kbd> は順番に、<kbd>＋</kbd> は同時に押します。文字入力では半角英数で好きなキーを打つと、資料の文章に変わります。</p>
-<p>Windows版 PowerPoint の操作を想定しています。リボンのキーはバージョンや言語で異なる場合があります。ブラウザで使えないキーは画面のボタンでも入力できます。</p>
+<p>Windows / Mac を自動で選択します。⌘ は Command、⌥ は Option、⇧ は Shift です。リボンのキーはバージョンや言語で異なる場合があります。ブラウザが優先する操作（⌘＋⇧＋N など）は、画面のキーボタンをクリックしてください。</p>
 <button class="primary">閉じる</button></form></dialog>
 <script src="night.js"></script><script src="game.js"></script></body></html>
