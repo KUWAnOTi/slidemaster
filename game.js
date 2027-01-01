@@ -96,7 +96,8 @@ function start(){
  draw()
 }
 function clock(){
- if(!$('#game').hidden&&!finished&&!$('dialog').open)elapsed=performance.now()-started
+ if($('#game').hidden)return
+ if(!finished&&!$('dialog').open)elapsed=performance.now()-started
  const left=level.limit-Math.floor(elapsed/1000)
  $('time').textContent=left>0?String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'):'時間外練習'
  $('time').className=left<=30?'warn':''

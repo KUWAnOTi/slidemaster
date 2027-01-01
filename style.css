@@ -6,11 +6,8 @@ header,nav,.status,.work,#bar,.keys{display:flex;align-items:center}
 header{height:68px;padding:0 5%;justify-content:space-between;border-bottom:2px solid #303358;font-size:14px}
 strong{letter-spacing:1.5px;font:900 17px Arial}i{display:inline-block;background:#ff7049;padding:1px 6px;color:white;font-style:normal;margin-right:8px;box-shadow:3px 3px #963c38}
 nav{gap:8px}#intro{position:relative;height:calc(100svh - 68px);min-height:580px;overflow:hidden;display:flex;align-items:center}
-canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
 #intro section{margin-left:9%;font-size:clamp(15px,1.32vw,24px)}
 .tag{color:var(--gold);font: bold .9em monospace;letter-spacing:.1em}
-h1{font:1000 min(8vw,13vh)/.88 Arial,sans-serif;letter-spacing:-.055em;transform:skew(-7deg);margin:.26em 0 .33em;-webkit-text-stroke:.032em;text-shadow:0 .07em #787397,.055em .105em #05071a}
-h1 span{color:var(--gold);text-shadow:0 .07em #d96838,.055em .105em #05071a}
 p{line-height:1.9;letter-spacing:.04em}
 .primary{background:var(--gold);color:var(--ink);border:2px solid #ffe894;box-shadow:0 5px #bc572f,0 8px #08091d;margin:1.55em 0;padding:.9em 1.45em;letter-spacing:.06em}
 kbd,.keys button{font:bold 1em monospace;border:2px solid currentColor;border-radius:5px;padding:.24em .55em;box-shadow:0 3px currentColor}
@@ -39,7 +36,6 @@ aside{width:14%;display:grid;gap:8px}
 @media(max-width:760px) and (orientation:portrait){
 header{height:58px;padding:0 3%}strong{font-size:13px}nav button{font-size:12px;padding:7px}
 #intro{height:calc(100svh - 58px);align-items:flex-start;min-height:740px}
-canvas{width:200%;height:auto;right:0;bottom:0;mask-image:linear-gradient(transparent,#000 36%)}
 #intro section{margin:7vw 8%}h1{font-size:16vw}
 #game{margin-top:5vh}aside{display:none}#paper{width:100%}#bar,.status{font-size:12px}
 #prompt{padding-top:4vh}.keys{gap:7px}.keys button{font-size:17px}
@@ -55,7 +51,6 @@ canvas{width:200%;height:auto;right:0;bottom:0;mask-image:linear-gradient(transp
 }
 @media(max-width:760px){.finished #paper{width:100%}}
 @media(max-width:760px) and (orientation:portrait){
- canvas{max-height:52%;width:190%}
 }
 
 .sheet .title{margin:4cqw 0}.sheet .body{font-size:3cqw}
@@ -95,4 +90,15 @@ select{background:#1d2240;border:1px solid #666d95;border-radius:5px;color:inher
  #game.finished:not([data-format=slides]) #paper{width:31vh}
  #game:not(.finished):not([data-format=slides]) #paper{width:37vh}
  #game:not([data-format=slides]) aside{width:10vh}
+}
+#intro{isolation:isolate}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#intro h1{width:min(39vw,65svh);height:min(15.6vw,26svh);margin:2.2vh 0;font-size:0}
+#intro :is(button,kbd,select){border-color:transparent;background:transparent;box-shadow:none;border-radius:0}
+#intro select option{background:#1d2240;color:var(--paper)}
+#intro button:hover{color:#963c38}
+@media(max-width:760px){
+ #intro{align-items:flex-start;min-height:780px}
+ #intro section{margin:32px 8%}
+ #intro h1{width:min(82vw,340px);height:min(33vw,136px);margin:18px 0}
 }
