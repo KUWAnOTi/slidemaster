@@ -294,6 +294,9 @@ if(stacked){
 
 // Seven-column glyph masks. Rasterize the slant one scanline at a time.
 const glyphs={
+ O:[62,127,99,99,99,99,99,127,62],
+ F:[127,127,96,126,126,96,96,96,96],
+ C:[62,127,99,96,96,96,99,127,62],
  S:[62,127,96,124,62,3,3,127,126],
  L:[96,96,96,96,96,96,96,127,127],
  I:[126,126,24,24,24,24,24,126,126],
@@ -350,10 +353,10 @@ function paintIntro(){
  if(!intro.querySelector('#title').hidden){
   const [x,y,w,h]=gridRect(intro.querySelector('h1'))
   const size=Math.floor(Math.min((h-5)/2,w/5.45))
-  word('SLIDE',x,y,size,cream,'#817ca5')
+  word('OFFICE',x,y,size,cream,'#817ca5')
   word('MASTER',x,y+size+3,size,gold,'#c66030')
  }
- for(const el of intro.querySelectorAll('button,select,kbd')){
+ for(const el of intro.querySelectorAll('button.primary,select,kbd')){
   const [x,y,w,h]=gridRect(el)
   if(!w)continue
   const primary=el.matches('button'),key=el.matches('kbd')

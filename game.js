@@ -30,18 +30,32 @@ const levels=[
  ]}
 ]
 $('#os').selectedIndex=/Mac|iPhone|iPad/.test(navigator.platform)?1:0
-let level,mac,deck,tasks,stageNo
+levels.forEach(l=>l.app='PowerPoint')
+levels.push(...practiceLevels)
+let level,mac,deck,tasks,stageNo,lesson
+function chooseApp(app){
+ document.querySelectorAll('[data-app]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===app))
+ const options=levels.flatMap((l,i)=>l.app===app?[new Option(l.name,i)]:[])
+ options.forEach((o,i)=>o.text='0'+(i+1)+'　'+o.text)
+ $('#level').replaceChildren(...options)
+ paintIntro()
+}
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{chooseApp(b.dataset.app);b.blur()})
+chooseApp('PowerPoint')
 function story(n){
  stageNo=n
  level=levels[n]
+ $('#level').value=String(n)
+ mac=$('#os').selectedIndex===1
+ lesson=level.lesson?makeLesson(level,mac):null
  deck=level.pages
  $('#title').hidden=$('#game').hidden=true
  $('#intro').hidden=$('#story').hidden=$('#home').hidden=false
- $('#stamp').textContent=level.stamp+'　 /　 STAGE 0'+(n+1)
+ $('#stamp').textContent=level.stamp+'　 /　 '+level.app+'　0'+($('#level').selectedIndex+1)
  $('#chapter').textContent=level.chapter
  $('#scene').textContent=level.scene
  $('#message').textContent=level.message
- $('#quota').textContent=level.name+'　'+deck.length+'枚　 /　 '+level.limit+'秒'
+ $('#quota').textContent=level.name+'　'+(lesson?lesson.steps.length+'操作':deck.length+'枚')+'　 /　 '+level.limit+'秒'
  document.activeElement.blur()
 }
 function buildTasks(){
@@ -84,10 +98,16 @@ const current=()=>tasks[index]
 const blank=()=>({fields:deck[0].map(()=>({text:''}))})
 function start(){
  mac=$('#os').selectedIndex===1
- buildTasks()
- $('#game').dataset.format=level.format
+ if(level.lesson){
+  lesson=makeLesson(level,mac)
+  tasks=lesson.steps
+ }else buildTasks()
+ $('#editor').hidden=!!lesson
+ $('#practice').hidden=!lesson
+ $('#practice').dataset.program=level.app
+ $('#game').dataset.format=level.format||'practice'
  index=part=miss=hints=elapsed=0
- slides=[blank()]
+ slides=lesson?[]:[blank()]
  headingBold=finished=reveal=layout=selected=master=false
  started=performance.now()
  $('#intro').hidden=$('#story').hidden=true
@@ -130,10 +150,16 @@ function draw(){
  clock()
  $('#game').classList.toggle('finished',finished)
  const task=current(),i=finished?review:slides.length-1
- $('#stage').textContent='0'+(stageNo+1)+'　'+level.name
- $('#count').textContent=slides.filter(s=>s.complete).length+' / '+deck.length+' 枚'
+ $('#stage').textContent=level.app+'　'+level.name
  $('progress').max=tasks.length
  $('progress').value=index
+ if(lesson){
+  $('#count').textContent=index+' / '+tasks.length
+  const ext={Word:'docx',Excel:'xlsx',PowerPoint:'pptx'}[level.app]
+  $('#practice').innerHTML=`<div class="ribbon"><b>${level.name}.${ext}</b><span>ホーム　　挿入　　${level.app==='Excel'?'数式　　データ':'レイアウト'}</span></div><div class="workspace">${lesson.render()}</div>`
+  return promptTask(task,i)
+ }
+ $('#count').textContent=slides.filter(s=>s.complete).length+' / '+deck.length+' 枚'
  $('#bar').innerHTML='<b>'+level.name+'.pptx</b>'+(master?'スライドマスター':part&&task?.keys[1]==='W'?'表示　 ›　 マスター表示':part&&task?.keys[1]==='H'?'ホーム　 ›　 レイアウト':'ホーム　　挿入　　デザイン　　表示')
  $('aside').innerHTML=slides.map((s,j)=>`<div class="slide ${j===i?'active':''}">${slide(s,j)}</div>`).join('')
  const paper=$('#paper')
@@ -142,13 +168,22 @@ function draw(){
  else if(layout)paper.innerHTML='<div class="sheet"><small>レイアウト</small><div class="title edit">タイトル スライド</div><div class="body">タイトルとコンテンツ<br>白紙</div></div>'
  else if(!stageNo&&index===0)paper.innerHTML='<div class="sheet"><div class="title">新しいプレゼンテーション</div><div class="body">マスターは未設定です</div></div>'
  else paper.innerHTML=slide(slides[i],i,!finished)
+ promptTask(task,i)
+}
+function promptTask(task,i){
  if(finished)return result()
  const typing=task.keys[0]==='type',hide=$('#hard').checked&&!reveal&&!typing
  let tip=typing?'好きな文字を連打すると、自動で文章に変わります':task.keys.length>1?'左から順番に押す（Alt は押して離す）':task.keys[0].includes('+')?'＋ は同時押し':'表示されたキーを押す'
- if(task.action==='apply'&&!mac||task.action==='layout'&&mac)tip='ゲーム内のメニュー操作です'
+ if((task.action==='apply'&&!mac)||(task.action==='layout'&&mac))tip='ゲーム内のメニュー操作です'
  if(mac&&['new','master','apply'].includes(task.action))tip='ブラウザと競合するため、画面のキーをクリック推奨'
  if(mac&&task.action==='new')tip='新規ウィンドウが開く場合は画面のキーをクリック'
- const keys=task.keys.map((key,j)=>`<button class="${j<part?'done':''}" ${j!==part?'disabled':''}>${typing?'文字入力　'+slides[i].fields[task.field].text.length+' / '+deck[i][task.field].length:key.replaceAll('+',' + ')}</button>`).join(' → ')
+ if(task.tip)tip=task.tip
+ if(task.exact)tip='半角で見本どおりに入力。英字は小文字でもOK。画面のキーでも入力できます。'
+ if(!typing&&task.keys.length>1&&task.keys[0]!=='Alt')tip='左から順に押します。＋ は同時押しです'
+ if(!typing&&/^(⌘|Ctrl)\+(⇧\+)?(T|N|D|U|E|5|1|=)$/.test(task.keys[part])&&!tip.includes('ブラウザ'))tip+='　／　ブラウザと競合する場合は画面のキーをクリック'
+ const typed=typing?(lesson?task.typed:slides[i].fields[task.field].text.length):0
+ const length=typing?(lesson?task.total:deck[i][task.field].length):0
+ const keys=task.keys.map((key,j)=>`<button class="${j<part?'done':''}" ${j!==part?'disabled':''}>${typing?(task.exact?'次の文字　'+task.exact[typed]+'　':'文字入力　')+typed+' / '+length:key.replaceAll('+',' + ')}</button>`).join(' → ')
  $('#prompt').innerHTML=`<h2>${task.label}</h2><div class="keys">${hide?'<button>ヒントを見る</button>':keys}</div><p>${hide?'覚えたキーを押してみよう':tip}</p>`
  $('.keys button:not(:disabled)').onclick=()=>{
  if(hide){reveal=true;hints++;draw()}else input(task.keys[part])
@@ -163,6 +198,10 @@ function input(key){
  }
  if(++part<t.keys.length)return draw()
  part=0
+ if(lesson){
+  const done=t.run()
+  if(t.keys[0]==='type'&&!done)return draw()
+ }else{
  switch(t.action){
  case 'master':master={title:'スライドマスター',body:'共通の書式を設定します'};break
  case 'apply':headingBold=master.bold;master=false;break
@@ -183,6 +222,7 @@ function input(key){
  }
  }
  if(tasks[index+1]?.page!==t.page){s.complete=true;selected=false}
+ }
  reveal=false
  if(++index===tasks.length){
  clock();finished=true;review=slides.length-1
@@ -190,20 +230,20 @@ function input(key){
  draw()
 }
 function advance(){
- if(stageNo+1<levels.length)story(stageNo+1)
+ if(levels[stageNo+1]?.app===level.app)story(stageNo+1)
  else home()
 }
 function result(){
- const last=stageNo===levels.length-1
- $('#prompt').innerHTML=`<h2>${last?'朝9時。会議室にコーヒーの香りが広がる。':level.name+' 完成！'}</h2>
+ const last=levels[stageNo+1]?.app!==level.app
+ $('#prompt').innerHTML=`<h2>${level.name+' 完成！'}</h2>
  <p>${elapsed<level.limit*1000?'時間内クリア':'時間外で完成'}　${(elapsed/1000).toFixed(1)} 秒　｜　ミス ${miss} 回　｜　${$('#hard').checked?'ヒント '+hints+' 回':'ガイドあり'}</p>
  <div class="result">${slides.map((_,i)=>`<button data-page="${i}" ${i===review?'disabled':''}>${i+1}</button>`).join('')}<button id="retry">再挑戦</button>
- <button class="primary" id="advance">${last?'タイトルへ':'次のステージへ'}　Enter</button></div>`
+ <button class="primary" id="advance">${last?'ステージ選択':'次のステージへ'}　Enter</button></div>`
  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{review=Number(b.dataset.page);draw()})
  $('#retry').onclick=start
  $('#advance').onclick=advance
 }
-$('#start').onclick=()=>story($('#level').selectedIndex)
+$('#start').onclick=()=>story(Number($('#level').value))
 $('#go').onclick=start
 $('#home').onclick=home
 function home(){
@@ -219,20 +259,33 @@ document.addEventListener('keydown',e=>{
  if(!$('#intro').hidden||finished){
   if(k==='Enter'&&!e.repeat&&!document.activeElement.matches('button,select')){
    e.preventDefault()
-   if(!$('#title').hidden)story($('#level').selectedIndex)
+   if(!$('#title').hidden)story(Number($('#level').value))
    else if(!$('#story').hidden)start()
    else advance()
   }
   return
  }
  if(['Control','Shift','Meta','CapsLock'].includes(k)||mac&&k==='Alt')return
- const letter=/^(Key[A-Z]|Digit[0-9])$/.test(e.code)?e.code.at(-1):k
- const combo=[e.metaKey&&'⌘',e.ctrlKey&&'Ctrl',e.altKey&&mac&&'⌥',e.shiftKey&&'⇧',letter].filter(Boolean).join('+')
- if((e.ctrlKey||e.metaKey)&&!tasks.some(t=>t.keys.includes(combo)))return
- if(!mac&&e.altKey&&!['Alt','W','M','H','L'].includes(letter))return
- if(/^F\d+$/.test(k))return
+ const expected=current().keys[part]
+ const symbols={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Escape:'Esc'}
+ let letter=symbols[k]||(/^(Key[A-Z]|Digit[0-9])$/.test(e.code)?e.code.at(-1):k)
+ if(e.code==='Period'&&e.shiftKey)letter='>'
+ if(e.code==='Equal'||k==='='||k==='+')letter='='
+ if(expected.endsWith('+=')&&k==='='&&e.shiftKey&&!expected.includes('Shift')&&!expected.includes('⇧')){
+  if(expected===(e.ctrlKey?'Ctrl+=':e.altKey?'Alt+=':'')){e.preventDefault();if(!e.repeat)input(expected);return}
+ }
+ const sequential=current().keys[0]==='Alt'
+ const combo=[e.metaKey&&'⌘',e.ctrlKey&&'Ctrl',e.altKey&&!sequential&&k!=='Alt'&&(mac?'⌥':'Alt'),e.shiftKey&&(mac?'⇧':'Shift'),letter].filter(Boolean).join('+')
+ if((e.ctrlKey||e.metaKey||e.altKey)&&!tasks.some(t=>t.keys.includes(combo))&&k!=='Alt')return
+ if(/^F\d+$/.test(k)&&k!==expected)return
  e.preventDefault()
  if(e.repeat)return
- if(current().action==='type'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(k.length===1||/^Key|^Digit/.test(e.code)))input('type')
- else input(k==='Escape'?'Esc':combo)
+ if(current().exact&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  const match=k.toUpperCase()===current().exact[current().typed]
+  input(match?'type':'wrong')
+  if(!match)$('#prompt p').innerHTML='<span class="warn">次は「'+current().exact[current().typed]+'」です。半角で入力してください。</span>'
+  return
+ }
+ if(current().keys[0]==='type'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(k.length===1||/^Key|^Digit/.test(e.code)))input('type')
+ else if(k!=='Alt'||sequential)input(combo)
 })

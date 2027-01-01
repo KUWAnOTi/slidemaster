@@ -102,3 +102,60 @@ select{background:#1d2240;border:1px solid #666d95;border-radius:5px;color:inher
  #intro section{margin:32px 8%}
  #intro h1{width:min(82vw,340px);height:min(33vw,136px);margin:18px 0}
 }
+
+.apps{display:flex;gap:6px;margin:16px 0 9px}
+#intro .apps button{background:#202745;color:#ebeafa;border:2px solid #535979;padding:8px 12px;font:700 15px Arial}
+#intro .apps button[aria-pressed=true]{background:var(--app);border-color:white}
+#intro .apps button:hover{color:white;border-color:#ffcd54}
+[data-app=PowerPoint],[data-program=PowerPoint]{--app:#b34126}
+[data-app=Excel],[data-program=Excel]{--app:#116745}
+[data-app=Word],[data-program=Word]{--app:#2454a1}
+#level{width:15em}#start{margin:5px 0 19px}
+#practice{border:2px solid #505878;border-radius:6px;overflow:hidden}
+.ribbon{display:flex;justify-content:space-between;background:var(--app);padding:11px 3%;color:white;font-size:14px}
+.workspace{padding:2%;background:#dfe3ed;color:#1c2940;text-align:left;container-type:inline-size;font-weight:400}
+.design,.letter{position:relative;margin:auto;background:#fffefa;padding:4cqw 6cqw;box-shadow:0 2px 4px #20314822}
+.design{display:grid;gap:2.2cqw;font-size:2.6cqw}
+.design small,.letter small{color:var(--app);font-weight:bold;letter-spacing:.08em}
+.facts,.shapes{display:flex;gap:6cqw}
+.facts>div{width:40%;line-height:1.5}.facts b{font-size:4.6cqw}
+.shapes i{display:block;text-align:center;font:700 2.2cqw/4cqw Arial;color:#29213e;height:4cqw;background:#ed754a;margin:0;box-shadow:none}
+.focus{outline:2px dashed #3077cc;background:#86baff4d;outline-offset:2px}
+.palette{position:absolute;right:5%;top:30%;padding:2cqw;background:white;box-shadow:0 4px 20px #1c284644}
+.gridview{font-size:clamp(13px,2.2cqw,21px);background:white}
+.formula,.sheetNote,.clip{display:flex;align-items:center;gap:15px;padding:12px 2%;background:#f4f7fa;font-size:.92em}
+.formula b{color:var(--app);min-width:4em}.formula em{font-family:Georgia;color:#657386}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th,td{height:clamp(32px,5cqw,49px);border:1px solid #c8d3d9;padding:0 1%;text-align:right}
+th{background:#e7eeed;text-align:center;color:#4b615e;font-size:.8em}
+th:first-child{width:6%}td:nth-child(2),tbody tr:first-child td{text-align:left}
+.headerRow{font-weight:bold;color:#116745;background:#e7f4ed}
+.cell{background:#cdf1dd;outline:2px solid #127448;outline-offset:-2px}
+.sheetNote{min-height:3.6em;color:#125a40;font-weight:bold;line-height:1.5}
+.letter{width:82%;font-size:clamp(15px,2.6cqw,23px);line-height:1.65;min-height:36cqw}
+.letter>div{margin-top:2.2cqw}.letter .heading{font-size:1.5em;font-weight:bold;color:#1f5195}
+.letters{display:flex;justify-content:center;margin-top:12px}
+.letters .letter{width:48%;margin:0;padding:3cqw;font-size:clamp(12px,2.3cqw,21px);min-height:27cqw;box-shadow:none}
+.letters:not(.split) .letter+.letter{border-left:1px dashed #a8aebc}
+.letters.split{gap:3%}.letters.split .letter{box-shadow:0 2px 5px #22324833}
+.clip{font-size:14px}.caret{color:#175fc8}
+.keys{flex-wrap:wrap}
+@media(max-height:790px) and (min-width:761px){
+ #intro h1{height:20svh;margin:1.4vh 0}
+ #title p{line-height:1.55}
+ #intro section{font-size:16px}
+}
+@media(max-width:760px){
+ #intro .apps button{font-size:13px;padding:7px 9px}
+ #intro section{margin:24px 5%;max-width:90%}
+ #intro h1{height:min(30vw,124px);margin:12px 0}
+ #intro .options{font-size:13px}
+ #intro #level{width:16em;max-width:54vw}
+ .ribbon{font-size:12px}.ribbon span{display:none}
+ .gridview{font-size:clamp(10px,3cqw,14px)}
+ .sheetNote,.formula{font-size:12px}
+ .letter{width:100%;min-height:44cqw}
+ .status{flex-wrap:wrap;gap:6px}#stage{font-size:12px}
+ #game{margin-top:2vh}.keys{gap:10px}.keys button{font-size:15px}
+ #prompt h2{font-size:17px}header strong{font-size:11px}
+}

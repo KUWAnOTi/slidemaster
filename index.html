@@ -1,16 +1,20 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Slide Master | プレゼン前夜</title><link rel="stylesheet" href="style.css"></head>
+<title>Office Master | プレゼン前夜</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><strong><i>▥</i> SLIDE MASTER</strong><nav><button id="help">？　遊び方</button><button id="home" hidden>タイトルへ</button></nav></header>
+<header><strong><i>▥</i> OFFICE MASTER</strong><nav><button id="help">？　遊び方</button><button id="home" hidden>ステージ選択</button></nav></header>
 <main id="intro">
 <canvas width="480" height="270" aria-hidden="true"></canvas>
 <section id="title"><div class="tag">●　23:00　 /　 プレゼン前夜</div>
-<h1>SLIDE<br><span>MASTER</span></h1>
-<p>明日の朝は、運命のプレゼン。<br>ショートカットを駆使して、<br>制限時間内に資料を仕上げよう！</p>
+<h1>OFFICE<br><span>MASTER</span></h1>
+<p>明日の朝は、出店をかけた会議。<br>ショートカットを駆使して、<br>制限時間内に資料を仕上げよう！</p>
+<div class="apps" role="group" aria-label="アプリ選択">
+<button data-app="PowerPoint">PowerPoint</button><button data-app="Excel">Excel</button><button data-app="Word">Word</button>
+</div>
+<div class="options">
+<select id="level" aria-label="ステージ選択"></select>
+<select id="os" aria-label="操作環境"><option>Windows</option><option>Mac</option></select></div>
 <button class="primary" id="start">▶　ゲームスタート　 <kbd>Enter</kbd></button>
-<div class="options"><select id="os" aria-label="操作環境"><option>Windows</option><option>Mac</option></select>
-<select id="level" aria-label="開始ステージ"><option>01　提案スライド</option><option>02　告知ポスター</option><option>03　配布資料</option></select></div>
 <label><input type="checkbox" id="hard"> キーのヒントを隠す</label>
 </section>
 <section id="story" hidden>
@@ -22,12 +26,13 @@
 <main id="game" hidden>
 <div class="status"><b id="stage"></b><span id="count"></span><time></time></div>
 <progress></progress>
+<div id="practice" hidden></div>
 <div id="editor"><div id="bar"></div><div class="work"><aside></aside><div id="paper"></div></div></div>
 <section id="prompt" aria-live="polite"></section>
 </main>
 <dialog><form method="dialog"><h2>遊び方</h2>
-<p>全3ステージ。提案スライド5枚、ポスター2枚、配布資料3ページを順に仕上げよう。タイトル画面から好きなステージを選べます。時間を過ぎても練習を続けられます。</p>
-<p><kbd>→</kbd> は順番に、<kbd>＋</kbd> は同時に押します。文字入力では半角英数で好きなキーを打つと、資料の文章に変わります。</p>
-<p>Windows / Mac を自動で選択します。⌘ は Command、⌥ は Option、⇧ は Shift です。リボンのキーはバージョンや言語で異なる場合があります。ブラウザが優先する操作（⌘＋⇧＋N など）は、画面のキーボタンをクリックしてください。</p>
+<p>アプリとステージを選んで、会議の準備に挑戦。全9ステージです。各課題の対象は自動で選択されます。時間を過ぎても練習を続けられます。</p>
+<p><kbd>→</kbd> は順番に、<kbd>＋</kbd> は同時に押します。文章は好きな文字を打つと自動で完成します。Excelの数字と数式は見本どおりに半角で入力します。</p>
+<p>Windows / Mac を自動で選択します。⌘ は Command、⌥ は Option、⇧ は Shift です。Shift は ⇧、矢印は方向キーです。記号は英語配列を基準にしています。リボンのキーはバージョンや言語で異なる場合があります。ブラウザが優先する操作（⌘＋⇧＋N など）は、画面のキーボタンをクリックしてください。</p>
 <button class="primary">閉じる</button></form></dialog>
-<script src="night.js"></script><script src="game.js"></script></body></html>
+<script src="night.js"></script><script src="lessons.js"></script><script src="game.js"></script></body></html>
