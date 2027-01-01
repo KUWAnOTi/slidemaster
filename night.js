@@ -14,6 +14,26 @@ function random(){seed=seed*16807%2147483647;return seed/2147483647}
 function disk(x,y,r,color){
  for(let i=-r;i<=r;i++){const w=Math.floor(Math.sqrt(r*r-i*i));box(x-w,y+i,w*2+1,1,color)}
 }
+function oval(x,y,rx,ry,color){
+ for(let j=-ry;j<=ry;j++){
+  const w=Math.round(rx*Math.sqrt(1-(j/ry)**2))
+  box(x-w,y+j,w*2+1,1,color)
+ }
+}
+function vessel(x,top,base,r,foot,palette){
+ oval(x,base-1,foot,2,ink)
+ for(let y=top;y<base;y++){
+  const t=(y-top)/(base-top)
+  const w=r-Math.floor((r-foot)*t*t)
+  box(x-w,y,2*w+1,1,ink)
+  box(x-w+1,y,2*w-1,1,palette[0])
+  box(x-w+2,y,2*w-5,1,palette[1])
+  box(x-w+2,y,2*w-8,1,palette[2])
+  box(x-2,y,Math.max(2,w-6),1,palette[3])
+  if(t<.78)box(x+w-6,y,t<.5?2:1,1,palette[4])
+ }
+ box(x-foot+2,base,foot*2-4,1,palette[1])
+}
 function office(left,top,right,bottom,stacked){
 seed=83
 const sky=c.createLinearGradient(0,0,0,214)
@@ -45,9 +65,23 @@ const shade=c.createLinearGradient(left,0,317,0)
 shade.addColorStop(0,'#101229');shade.addColorStop(.54,'#101229f9');shade.addColorStop(1,'#10122900')
 box(left,top,320-left,bottom-top,shade)
 }
+// A pool of screen light on the desk, with the foot casting a short shadow.
+oval(347,231,93,14,'#db8e8321')
+oval(347,225,55,7,'#eda69120')
+oval(351,225,40,4,'#301f39')
+oval(348,224,32,3,ink)
+for(let y=0;y<7;y++){
+ const x=322-y
+ box(x,217+y,51+2*y,1,ink)
+ if(y>0&&y<6)box(x+2,217+y,47+2*y,1,['','#625e83','#918ba8','#777398','#5a5579','#454266'][y])
+}
+box(318,223,59,1,'#aaa2bb');box(319,224,57,2,'#24203e')
+box(336,200,23,20,ink);box(337,201,21,18,'#383654')
+box(338,203,2,15,'#8b8aa8');box(341,205,10,14,'#5c5a80')
+box(351,205,2,13,'#717194');box(337,202,21,3,'#27253f')
+box(337,218,21,1,'#34314e');box(334,219,27,1,'#44405d')
+box(331,220,33,1,'#514b68');box(322,221,10,1,'#b2a6b2')
 // Monitor and presentation
-box(280,223,135,6,ink);box(336,188,22,34,ink);box(340,201,14,17,'#464366')
-box(320,218,54,6,ink);box(323,218,48,2,'#777398')
 box(272,91,150,108,ink);box(275,88,144,114,ink);box(276,90,142,2,'#696b94')
 box(278,95,138,94,'#c3c3db');box(278,95,138,9,'#ed6441')
 for(let x=282;x<295;x+=5)box(x,98,3,3,cream)
@@ -58,18 +92,76 @@ box(310,117,102,65,cream);box(317,125,46,4,'#353458');box(317,132,27,2,'#aba0b0'
 for(let i=0;i<4;i++){let h=[8,17,14,28][i];box(324+i*20,173-h,11,h,['#9687fa','#6b63d0','#ffb633','#fa6742'][i])}
 line(323,158,346,144,'#ef5837',2);line(346,144,369,148,'#ef5837',2);line(369,148,398,126,'#ef5837',2)
 box(391,126,9,2,'#ef5837');box(398,126,2,9,'#ef5837');box(318,173,86,1,ink);box(405,194,4,2,'#7fffb5')
-// Keyboard, mouse, mug
-for(let y=0;y<17;y++){let d=Math.floor(y/3);box(294-d,234+y,106+2*d,1,ink)}
-for(let i=0;i<3;i++)for(let j=0;j<13;j++)box(297+j*8-i,236+i*4,7,3,j===12?gold:'#aca4c5')
-box(322,246,43,2,cream);disk(429,241,8,ink);box(423,234,13,11,'#b3aecb');box(429,234,1,5,ink)
-box(237,234,39,4,ink);box(233,211,15,17,ink);box(236,214,10,11,'#6c4051')
-box(242,206,29,29,ink);box(245,209,23,22,'#eb7548');box(245,209,19,21,gold);box(245,209,23,3,'#612f38')
-box(252,218,9,5,cream);box(254,223,5,2,cream)
-for(let i=0;i<17;i++)box(256+Math.round(Math.sin(i/3)*2),185+i,2,1,'#ffecd497')
-for(let [x,y] of [[438,179],[450,163],[467,169],[477,185],[442,193]]){
- line(458,207,x,y,'#194048',3);line(458,202,x,y,'#3b967e',5);line(459,203,x,y,'#74cf9c',2)
+// A beveled keyboard with individually lit keycaps.
+oval(348,250,62,4,'#291c35')
+for(let y=0;y<21;y++){
+ const d=Math.floor(y/4)
+ box(292-d,231+y,111+2*d,1,ink)
+ if(y>0&&y<19)box(293-d,231+y,109+2*d,1,y===1?'#b2aac1':'#393651')
 }
-box(444,201,31,26,ink);box(447,204,25,20,'#8377b8');box(447,204,25,4,'#c0aee2');box(465,209,7,15,'#54477b')
+box(289,250,117,1,'#75677c')
+const rows=[
+ [6,6,6,6,6,6,6,6,6,6,6,6,6,14],
+ [10,6,6,6,6,6,6,6,6,6,6,6,6,12],
+ [13,6,6,6,6,6,6,6,6,6,6,6,14],
+ [9,9,9,43,9,9,9,6]
+]
+rows.forEach((row,j)=>{
+ let x=295-j
+ row.forEach((w,i)=>{
+  const y=233+j*4,accent=(!i&&!j)||(i===row.length-1&&j===2)
+  const tone=accent?['#ffe5a1','#f7aa53','#b96345']:w===6||w>20?
+   ['#ece1d9','#b0afcb','#706d90']:['#a7a6c2','#8684a9','#585574']
+  tone.forEach((color,k)=>box(x,y+k,w,1,color))
+  if(w<20)box(x+1,y+1,2,1,accent?'#a44634':'#737394')
+  x+=w+1
+ })
+})
+// Mouse, split buttons, scroll wheel and cable.
+line(424,233,424,226,'#282037');line(424,226,416,219,'#282037')
+line(416,219,416,214,'#282037')
+oval(426,249,13,3,'#2a1b33')
+oval(424,241,9,10,ink)
+oval(424,240,8,9,'#615d80')
+oval(423,239,7,8,'#a4a2c1')
+oval(422,238,6,7,'#d6d1d6')
+oval(420,236,3,4,'#f6e7cf')
+box(424,231,1,8,'#595777');box(417,238,14,1,'#78748c')
+box(423,233,3,5,'#453f5d');box(424,234,1,3,'#cca17d')
+// Stoneware cup, handle, coffee and steam.
+oval(254,236,23,4,'#2d1c32');oval(257,235,13,2,ink)
+oval(241,220,9,9,ink);oval(241,220,8,8,'#c76c38')
+oval(241,219,8,7,'#ffcf72');oval(241,220,5,5,'#844336')
+oval(241,221,4,4,'#50324a')
+box(235,214,4,1,cream)
+vessel(256,209,234,14,10,['#983f32','#d76736','#f69342','#ffbe50','#ffe29a'])
+oval(256,209,14,4,ink);oval(256,209,13,3,'#fff2c2')
+oval(256,209,11,2,'#a95a36');oval(256,210,10,1,'#52263a')
+box(259,209,5,1,'#f4b070')
+for(let i=0;i<2;i++)for(let j=0;j<15;j++){
+ const x=251+i*8+Math.round(2*Math.sin(j/3+i))
+ box(x,203-j-i*3,1,1,j<8?'#ffe4bd95':'#ffe4bd55')
+}
+oval(255,222,4,5,'#fff0c5')
+line(257,218,254,222,'#d07c43');line(254,222,254,226,'#d07c43')
+// Potted plant with tapered leaves, a soil lip and glazed ceramic.
+const px=Math.min(445,Math.max(439,right-18))
+oval(px+3,227,21,4,'#2b1c36');oval(px,226,12,2,ink)
+vessel(px,206,226,14,10,['#413757','#665486','#8b78ab','#b4a1cb','#e8cfda'])
+oval(px,205,15,4,ink);oval(px,205,14,3,'#d9bfd2')
+oval(px,205,12,2,'#51334a')
+for(const [dx,h,bend,w] of [[-13,34,7,4],[5,43,-6,4],[17,31,-1,4],[-21,21,0,4],[22,17,0,4],[-4,29,4,5],[11,22,-4,4],[-11,15,0,3]]){
+ for(let j=0;j<h;j++){
+  const t=j/h,mid=px+Math.round(dx*t+bend*Math.sin(t*Math.PI))
+  const r=Math.round(w*Math.sin(t*Math.PI))
+  const y=205-j
+  box(mid-r-1,y,r*2+3,1,'#172c3b')
+  box(mid-r,y,r*2+1,1,t<.35?'#195053':'#217163')
+  box(mid-r,y,r+1,1,t<.35?'#277e6c':'#4bb48a')
+  if(t>.44)box(mid-r,y,1,1,'#a2dda1')
+ }
+}
+box(px-11,208,22,1,'#ded1df');box(px-12,209,24,1,'#665481')
 if(stacked){
  const fade=c.createLinearGradient(0,0,0,94)
  fade.addColorStop(0,'#101229')
