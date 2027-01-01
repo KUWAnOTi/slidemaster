@@ -34,15 +34,15 @@ levels.forEach(l=>l.app='PowerPoint')
 levels.push(...practiceLevels)
 let level,mac,deck,tasks,stageNo,lesson
 const summaries=[
- 'マスター設定・表紙・スライド追加',
- '中央揃え・斜体・告知文の入力',
- '小見出し・下線・ページ作成',
- '文字色・上付きと下付き・図形の複製',
- '空白の表に入力・移動・修正',
- 'フィルター・数式コピー・合計',
- '絶対参照・集計範囲の修正と検算',
- '見出し・中央揃え・行間調整',
- '切り取り・貼り付け・改ページ'
+ 'マスター設定・表紙・追加',
+ '中央揃え・斜体・文字入力',
+ '小見出し・下線・改ページ',
+ '文字色・上付き・図形複製',
+ 'セル入力・移動・修正',
+ 'フィルター・コピー・合計',
+ '絶対参照・集計の検算',
+ '見出し・中央揃え・行間',
+ '切り取り・貼り付け・改頁'
 ]
 const appButtons=[...document.querySelectorAll('#apps button')]
 function showPanel(id){

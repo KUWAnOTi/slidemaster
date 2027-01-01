@@ -151,7 +151,7 @@ th:first-child{width:6%}td:nth-child(2),tbody tr:first-child td{text-align:left}
  #game{margin-top:2vh}.keys{gap:10px}.keys button{font-size:15px}
  #prompt h2{font-size:17px}header strong{font-size:11px}
 }
-#intro :is(#title,#stages){width:min(40vw,510px)}
+#intro :is(#title,#stages){width:min(38vw,calc(180 * var(--pixel)))}
 .step{display:flex;gap:14px;align-items:center;font-size:clamp(18px,1.55vw,23px);margin:20px 0 14px}
 .step small{color:var(--gold);font:700 14px monospace;letter-spacing:.05em}
 .choices{display:grid;gap:12px}
@@ -183,11 +183,65 @@ th:first-child{width:6%}td:nth-child(2),tbody tr:first-child td{text-align:left}
  #appName{margin-top:4px}
  .step{margin-top:14px}
  #level small{font-size:11px}
- #intro:has(#stages:not([hidden])){min-height:840px}
+ #intro:has(#stages:not([hidden])){min-height:max(840px,calc(544px + 193 * var(--pixel)))}
 }
 
 @media(min-width:761px) and (max-width:1000px){
  #intro .choices button{gap:9px;padding:8px 10px}
  #intro #level small{font-size:11px}
  #intro #stages{margin-left:6%}
+}
+
+@font-face{font-family:Misaki;src:url('misaki.woff') format('woff');font-display:swap}
+:root{--pixel:2px}
+header,header strong,header nav button,#story,dialog,#prompt,.status,#bar,.ribbon,.keys button,kbd,time{
+ font-family:Misaki,monospace;font-size:calc(var(--pixel)*8);font-weight:400;font-synthesis:none
+}
+#intro #story,#intro #story h2,dialog h2,dialog p,#prompt h2,#prompt p,#prompt button,header nav button{
+ font-size:calc(var(--pixel)*8);font-weight:400;line-height:1.55
+}
+#story .tag{font:inherit;color:var(--gold)}
+#intro #story{width:42vw}
+#story #message{margin:.65em 0;padding:.7em}
+#story #go{margin:1em 0}
+#intro.pixelMenu section{opacity:0}
+#intro .choices button{min-height:max(66px,calc(25 * var(--pixel)))}
+#intro #level button{min-height:max(66px,calc(26 * var(--pixel)))}
+#intro #stages .options{gap:calc(var(--pixel)*7)}
+#intro #os{width:calc(var(--pixel)*44);height:calc(var(--pixel)*16)}
+#intro #stages label{width:calc(var(--pixel)*60);line-height:calc(var(--pixel)*14);white-space:nowrap}
+#intro #back{min-width:calc(var(--pixel)*80)}
+#intro .step{min-height:calc(9 * var(--pixel))}
+@media(max-width:760px){
+ #intro #story{width:90%}
+ header strong,header nav button{letter-spacing:0}
+}
+
+header strong{letter-spacing:0}
+#intro #stages label{width:calc(62 * var(--pixel));font-size:0}
+@media(max-width:540px){
+ header:has(#home:not([hidden])) strong{font-size:0}
+ header:has(#home:not([hidden])) i{font-size:16px}
+ header nav button{padding:6px}
+}
+@media(min-width:761px){
+ #intro :is(#title,#stages){min-width:calc(136 * var(--pixel))}
+}
+
+#intro #story #go,#prompt button,dialog button,header button{border-radius:0}
+#intro #story #chapter{color:var(--gold)}
+#intro #story #message{border-left-width:var(--pixel)}
+#intro #story #go{letter-spacing:0}
+#game .keys button{line-height:1.2}
+#game #prompt p{line-height:1.35}
+#game #prompt{padding-top:10px}
+#game #bar,#game .ribbon{line-height:1.2}
+#game .warn{font-weight:400}
+@media(min-width:761px){
+ #intro #stages{margin-left:8%}
+ #intro #story{width:43%;margin-left:6%}
+}
+
+@media(max-width:760px){
+ #intro:has(#title:not([hidden])){min-height:max(780px,calc(456px + 190 * var(--pixel)))}
 }

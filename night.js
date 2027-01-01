@@ -323,16 +323,95 @@ function word(text,x,y,height,color,shadow){
   }
  }
 }
+// Text is drawn into the very same low-resolution buffer as the logo.
+// The original controls stay in the DOM for focus, touch and screen readers.
+function drawMenu(panel,rect,unit){
+ const hot=el=>el.matches(':hover,:focus-visible')
+ const center=(y,h)=>y+Math.floor((h-8*unit)/2)
+ function text(value,x,y,color=cream,size=unit){
+  for(const ch of value){
+   const mask=pixelLetters.get(ch)||pixelLetters.get('?')
+   for(let row=0;row<8;row++){
+    const bits=mask.charCodeAt(row)
+    for(let col=0;col<8;col++){
+     if(bits&(128>>col))box(x+col*size,y+row*size,size,size,color)
+    }
+   }
+   x+=(ch.charCodeAt(0)<128?4:8)*size
+  }
+ }
+ function frame(x,y,w,h,border,fill){
+  box(x,y,w,h,border)
+  box(x+1,y+1,w-2,h-2,fill)
+ }
+ const first=panel.id==='title'
+ const [left,sy,,sh]=rect(panel.querySelector('.step'))
+ text(first?'STEP 1 / 2':'STEP 2 / 2',left,center(sy,sh),gold)
+ text(first?'アプリを選ぶ':'ステージを選ぶ',left+48*unit,center(sy,sh))
+ if(first){
+  const [x,y,,h]=rect(panel.querySelector('.tag'))
+  text('● 23:00  /  プレゼン前夜',x,center(y,h),gold)
+ }else{
+  const back=panel.querySelector('#back')
+  const [x,y,,h]=rect(back)
+  text(back.textContent,x,center(y,h),hot(back)?gold:'#d2d7ed')
+  const name=panel.querySelector('#appName')
+  const [nx,ny,nw,nh]=rect(name)
+  const titleUnit=Math.max(1,Math.min(Math.floor(nh/8),Math.floor(nw/44)))
+  text(name.textContent,nx,ny+Math.floor((nh-8*titleUnit)/2),cream,titleUnit)
+ }
+ for(const b of panel.querySelectorAll('.choices button')){
+  const [x,y,w,h]=rect(b)
+  const cy=y+Math.floor(h/2)
+  const size=Math.min(h-4,16*unit)
+  const bx=x+4*unit,by=cy-Math.floor(size/2)
+  const color=getComputedStyle(b).getPropertyValue('--app').trim()
+  box(x,y+2,w,h,'#090c23')
+  frame(x,y,w,h,hot(b)?gold:'#535b81',hot(b)?'#303859':'#202644')
+  box(bx,by,size,size,color)
+  box(bx,by,size,1,'#ffffff55')
+  const badge=b.querySelector('span').textContent
+  text(badge,bx+Math.floor((size-badge.length*4*unit)/2),cy-4*unit)
+  const tx=bx+size+4*unit
+  const label=b.querySelector('small').textContent
+  if(first){
+   const wide=w>=164*unit
+   const name=wide?b.dataset.app.replace(/[a-zA-Z]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0xfee0)):b.dataset.app
+   text(name,tx,cy-4*unit)
+   text(label,x+w-55*unit,cy-4*unit,'#bcc4e3')
+  }else{
+   text(b.querySelector('div').firstChild.textContent,tx,cy-9*unit)
+   text(label,tx,cy+unit,'#b9c1dd')
+  }
+  for(let i=-3;i<=3;i++)box(x+w-8*unit,cy+i*unit,(4-Math.abs(i))*unit,unit,gold)
+ }
+ if(!first){
+  const os=panel.querySelector('select')
+  const [x,y,w,h]=rect(os)
+  frame(x,y,w,h,hot(os)?gold:'#606790','#1d2240')
+  text(os.value,x+4*unit,center(y,h))
+  for(let i=0;i<3;i++)box(x+w-(9-i)*unit,y+Math.floor(h/2)+i*unit,(5-2*i)*unit,unit,cream)
+  const label=panel.querySelector('label')
+  const [lx,ly,,lh]=rect(label)
+  const checked=label.querySelector('input').checked
+  frame(lx,center(ly,lh),7*unit,7*unit,hot(label)||label.matches(':focus-within')?gold:cream,checked?gold:ink)
+  if(checked)text('x',lx+2*unit,center(ly,lh),ink)
+  text('ヒントを隠す',lx+10*unit,center(ly,lh))
+ }
+}
 function paintIntro(){
  if(intro.hidden)return
  const bounds=intro.getBoundingClientRect()
  const dpr=devicePixelRatio
  const stacked=bounds.width<=760
  const panel=intro.querySelector('section:not([hidden])')
- const room=bounds.bottom-panel.getBoundingClientRect().bottom
  const scale=Math.max(1,stacked?
-  Math.floor(dpr*Math.min(bounds.width/200,room/184)):
+  Math.floor(dpr*Math.min(bounds.width/182,2)):
   Math.round(dpr*Math.min(bounds.width/480,bounds.height/270)))
+ const dot=scale/dpr
+ const unit=Math.max(1,Math.round(1.8/dot))
+ document.documentElement.style.setProperty('--pixel',dot*unit+'px')
+ const room=bounds.bottom-panel.getBoundingClientRect().bottom
  const width=Math.round(bounds.width*dpr),height=Math.round(bounds.height*dpr)
  const cols=Math.ceil(width/scale),rows=Math.ceil(height/scale)
  buffer.width=cols
@@ -356,7 +435,10 @@ function paintIntro(){
   word('OFFICE',x,y,size,cream,'#817ca5')
   word('MASTER',x,y+size+3,size,gold,'#c66030')
  }
- for(const el of intro.querySelectorAll('button.primary,select,kbd')){
+ const menu=panel.id!=='story'&&typeof pixelLetters!=='undefined'
+ intro.classList.toggle('pixelMenu',menu)
+ if(menu)drawMenu(panel,gridRect,unit)
+ else for(const el of intro.querySelectorAll('button.primary,select,kbd')){
   const [x,y,w,h]=gridRect(el)
   if(!w)continue
   const primary=el.matches('button'),key=el.matches('kbd')
@@ -373,5 +455,13 @@ function paintIntro(){
 const artObserver=new ResizeObserver(paintIntro)
 for(const el of document.querySelectorAll('#intro,#intro section,#intro h1,#intro button,#intro select,#intro kbd'))artObserver.observe(el)
 window.addEventListener('resize',paintIntro)
+let pendingPaint=false
+function queuePaint(){
+ if(pendingPaint||intro.hidden)return
+ pendingPaint=true
+ requestAnimationFrame(()=>{pendingPaint=false;paintIntro()})
+}
+for(const event of ['pointerover','pointerout','focusin','focusout','change'])intro.addEventListener(event,queuePaint)
+
 document.fonts.ready.then(paintIntro)
 paintIntro()
