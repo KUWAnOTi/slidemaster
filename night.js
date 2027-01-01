@@ -203,17 +203,70 @@ for(const [j,r] of [8,13,15,15,15,13,8].entries()){
 }
 box(px-10,204,21,3,'#51334a')
 box(px-12,205,25,1,'#51334a')
-for(const [dx,h,bend,w] of [[-13,34,7,4],[5,43,-6,4],[17,31,-1,4],[-21,21,0,4],[22,17,0,4],[-4,29,4,5],[11,22,-4,4],[-11,15,0,3]]){
- for(let j=0;j<h;j++){
-  const t=j/h,mid=px+Math.round(dx*t+bend*Math.sin(t*Math.PI))
-  const r=Math.round(w*Math.sin(t*Math.PI))
-  const y=205-j
-  box(mid-r-1,y,r*2+3,1,'#172c3b')
-  box(mid-r,y,r*2+1,1,t<.35?'#195053':'#217163')
-  box(mid-r,y,r+1,1,t<.35?'#277e6c':'#4bb48a')
-  if(t>.44)box(mid-r,y,1,1,'#a2dda1')
- }
+// A young rubber tree. Each leaf joins the stem on a short petiole.
+const stem=[[0,205],[-1,196],[1,186],[0,177],[2,168]]
+for(let i=1;i<stem.length;i++){
+ const [x,y]=stem[i-1],[u,v]=stem[i]
+ line(px+x,y,px+u,v,'#213538',2)
+ line(px+x,y,px+u,v,'#8a9457')
 }
+function leaf(x,y,side,rows,shade=false){
+ const colors=shade?
+  {e:'#142f35',s:'#174442',m:'#276852',l:'#41865e',h:'#75ab72'}:
+  {e:'#173839',s:'#205949',m:'#338059',l:'#61a76b',h:'#a4cc81'}
+ const pixels=side>0?rows:rows.map(row=>[...row].reverse().join(''))
+ sprite(px+x,y,pixels,colors)
+}
+const raised=[
+ '.........eeee.',
+ '......eeellhle',
+ '....eellhhhlle',
+ '...ellllhhllme',
+ '..ellllllmmme.',
+ '.elllllmmsse..',
+ '.elmmlmssse...',
+ '.emmllssse....',
+ '.emlsssee.....',
+ '..lssee.......'
+]
+const broad=[
+ '.....eeeeee......',
+ '...eellllllee....',
+ '..ellhhlllllmee..',
+ '.elllllllmmmmme..',
+ '.mmlmmmmmmsssmme.',
+ '..essssssssssmme.',
+ '...eesssssssee.me',
+ '.....eeeeeee....e'
+]
+line(px+1,173,px+4,168,'#74995c')
+leaf(2,159,1,raised)
+leaf(-3,160,1,[
+ 'he....',
+ 'elle..',
+ 'ellle.',
+ '.elme.',
+ '..elme',
+ '...eme',
+ '....me',
+ '.....m'
+])
+line(px,180,px-4,176,'#779c61')
+leaf(-15,167,-1,raised)
+line(px+1,186,px+5,182,'#779c61')
+leaf(4,178,1,broad,true)
+line(px,192,px-5,188,'#719763')
+leaf(-20,184,-1,broad)
+line(px,198,px+4,194,'#779c61')
+leaf(3,191,1,[
+ '......eeeeee...',
+ '...eeelllllle..',
+ '..elllhhhllmme.',
+ '.ellllllmmmmsme',
+ '..mmmmmmmsssse.',
+ '...esssssssee..',
+ '.....eeeeee....'
+])
 box(px-12,209,25,1,'#665481')
 if(stacked){
  const fade=c.createLinearGradient(0,0,0,94)
