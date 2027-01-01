@@ -20,6 +20,16 @@ function oval(x,y,rx,ry,color){
   box(x-w,y+j,w*2+1,1,color)
  }
 }
+// Shadows spread away from the monitor, fading at the edges.
+function contactShadow(x,base,direction){
+ for(const [offset,top,widths,tint] of [
+  [3,-2,[12,16,18,18,15,10],'#160f2938'],
+  [2,-1,[11,15,15,12],'#170f2b59'],
+  [1,0,[12,12,9],'#17112588']
+ ]){
+  widths.forEach((r,j)=>box(x+direction*offset-r,base+top+j,2*r+1,1,tint))
+ }
+}
 function vessel(x,top,base,r,foot,palette){
  oval(x,base-1,foot,2,ink)
  for(let y=top;y<base;y++){
@@ -157,7 +167,7 @@ sprite(416,231,[
  '.........######'
 ],{'#':ink,w:'#f5e8d6',l:'#c2bfd0',s:'#8987a8',d:'#524f72',b:'#544f70',g:gold})
 // Stoneware cup, handle, coffee and steam.
-oval(254,236,23,4,'#2d1c32');oval(257,235,13,2,ink)
+contactShadow(256,234,-1)
 sprite(231,211,[
  '.....#########',
  '...##wwwwwwww#',
@@ -194,14 +204,7 @@ oval(255,222,4,5,'#fff0c5')
 line(257,218,254,222,'#d07c43');line(254,222,254,226,'#d07c43')
 // Potted plant with tapered leaves, a recessed rim and matte ceramic.
 const px=Math.min(445,Math.max(439,right-18))
-// Short contact shadow, feathered toward the right in pixel steps.
-for(const [offset,top,widths,tint] of [
- [3,224,[12,16,18,18,15,10],'#160f2938'],
- [2,225,[11,15,15,12],'#170f2b59'],
- [1,226,[12,12,9],'#17112588']
-]){
- widths.forEach((r,j)=>box(px+offset-r,top+j,2*r+1,1,tint))
-}
+contactShadow(px,226,1)
 box(px-10,226,21,2,ink)
 vessel(px,206,226,14,10,['#493e62','#69587f','#8977a1','#8977a1','#8977a1'])
 // A thin shaded back lip above the soil.
