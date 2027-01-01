@@ -192,17 +192,18 @@ for(let i=0;i<2;i++)for(let j=0;j<15;j++){
 }
 oval(255,222,4,5,'#fff0c5')
 line(257,218,254,222,'#d07c43');line(254,222,254,226,'#d07c43')
-// Potted plant with tapered leaves, a soil lip and glazed ceramic.
+// Potted plant with tapered leaves, a recessed rim and matte ceramic.
 const px=Math.min(445,Math.max(439,right-18))
 for(const [j,r] of [10,16,19,21,21,19,16,10].entries())box(px+3-r,223+j,2*r+1,1,'#2b1c36')
 box(px-10,226,21,2,ink)
-vessel(px,206,226,14,10,['#413757','#665486','#8b78ab','#b4a1cb','#e8cfda'])
-for(const [j,r] of [8,13,15,15,15,13,8].entries()){
+vessel(px,206,226,14,10,['#493e62','#69587f','#8977a1','#8977a1','#8977a1'])
+// A thin shaded back lip above the soil.
+for(const [j,r] of [9,13,15,15,15,15,14,12].entries()){
  box(px-r,202+j,2*r+1,1,ink)
- if(j>0&&j<6)box(px-r+1,202+j,2*r-1,1,'#d9bfd2')
+ if(j>0)box(px-r+1,202+j,2*r-1,1,'#79698e')
 }
-box(px-10,204,21,3,'#51334a')
-box(px-12,205,25,1,'#51334a')
+box(px-10,204,21,3,'#493044')
+box(px-12,205,25,1,'#493044')
 // A young rubber tree. Each leaf joins the stem on a short petiole.
 const stem=[[0,205],[-1,196],[1,186],[0,177],[2,168]]
 for(let i=1;i<stem.length;i++){
@@ -267,7 +268,14 @@ leaf(3,191,1,[
  '...esssssssee..',
  '.....eeeeee....'
 ])
-box(px-12,209,25,1,'#665481')
+// The front lip overlaps the soil and casts a narrow shadow.
+for(const side of [-1,1]){
+ box(px+side*13-1,205,3,3,'#b5a1c2')
+ box(px+side*11-1,206,3,3,'#b5a1c2')
+}
+box(px-10,207,21,2,'#b5a1c2')
+box(px-11,209,23,1,'#9984ab')
+box(px-12,210,25,1,'#58496f')
 if(stacked){
  const fade=c.createLinearGradient(0,0,0,94)
  fade.addColorStop(0,'#101229')
