@@ -68,14 +68,22 @@ box(left,top,320-left,bottom-top,shade)
 // A pool of screen light on the desk, with the foot casting a short shadow.
 oval(347,231,93,14,'#db8e8321')
 oval(347,225,55,7,'#eda69120')
-oval(351,225,40,4,'#301f39')
-oval(348,224,32,3,ink)
-for(let y=0;y<7;y++){
- const x=322-y
- box(x,217+y,51+2*y,1,ink)
- if(y>0&&y<6)box(x+2,217+y,47+2*y,1,['','#625e83','#918ba8','#777398','#5a5579','#454266'][y])
+// Project every horizontal span on the desk from the same vanishing point.
+const deskX=(x,y)=>347+Math.round((x-347)*(1+(y-231)/160))
+function span(x,y,end,color){
+ const start=deskX(x,y)
+ box(start,y,deskX(end,y)-start,1,color)
 }
-box(318,223,59,1,'#aaa2bb');box(319,224,57,2,'#24203e')
+for(const x of [208,285,410,490]){
+ line(deskX(x,218),218,deskX(x,bottom),bottom,'#40283f')
+}
+oval(349,226,35,3,'#301f39')
+oval(347,226,30,2,ink)
+for(let y=216;y<=225;y++){
+ span(317,y,378,ink)
+ if(y>216)span(318,y,377,y===225?'#28263f':y===224?'#aaa2bb':y<220?'#777398':'#5a5579')
+}
+box(318,226,59,1,ink)
 box(336,200,23,20,ink);box(337,201,21,18,'#383654')
 box(338,203,2,15,'#8b8aa8');box(341,205,10,14,'#5c5a80')
 box(351,205,2,13,'#717194');box(337,202,21,3,'#27253f')
@@ -93,50 +101,83 @@ for(let i=0;i<4;i++){let h=[8,17,14,28][i];box(324+i*20,173-h,11,h,['#9687fa','#
 line(323,158,346,144,'#ef5837',2);line(346,144,369,148,'#ef5837',2);line(369,148,398,126,'#ef5837',2)
 box(391,126,9,2,'#ef5837');box(398,126,2,9,'#ef5837');box(318,173,86,1,ink);box(405,194,4,2,'#7fffb5')
 // A beveled keyboard with individually lit keycaps.
-oval(348,250,62,4,'#291c35')
-for(let y=0;y<21;y++){
- const d=Math.floor(y/4)
- box(292-d,231+y,111+2*d,1,ink)
- if(y>0&&y<19)box(293-d,231+y,109+2*d,1,y===1?'#b2aac1':'#393651')
+oval(347,249,64,3,'#291c35')
+for(let y=231;y<=248;y++){
+ span(291,y,403,ink)
+ if(y>231)span(292,y,402,y===232?'#b2aac1':y===247?'#968aa4':y===248?'#544962':'#393651')
 }
-box(289,250,117,1,'#75677c')
+box(deskX(291,248),249,deskX(403,248)-deskX(291,248),1,ink)
 const rows=[
- [6,6,6,6,6,6,6,6,6,6,6,6,6,14],
- [10,6,6,6,6,6,6,6,6,6,6,6,6,12],
- [13,6,6,6,6,6,6,6,6,6,6,6,14],
- [9,9,9,43,9,9,9,6]
+ [7,7,7,7,7,7,7,7,7,7,7,7,7,15],
+ [11,7,7,7,7,7,7,7,7,7,7,7,7,11],
+ [14,7,7,7,7,7,7,7,7,7,7,7,15],
+ [10,10,10,42,10,10,8,6]
 ]
 rows.forEach((row,j)=>{
- let x=295-j
+ let x=294
  row.forEach((w,i)=>{
-  const y=233+j*4,accent=(!i&&!j)||(i===row.length-1&&j===2)
-  const tone=accent?['#ffe5a1','#f7aa53','#b96345']:w===6||w>20?
-   ['#ece1d9','#b0afcb','#706d90']:['#a7a6c2','#8684a9','#585574']
-  tone.forEach((color,k)=>box(x,y+k,w,1,color))
-  if(w<20)box(x+1,y+1,2,1,accent?'#a44634':'#737394')
-  x+=w+1
+  const y=233+j*3,accent=(!i&&!j)||(i===row.length-1&&j===2)
+  const tone=accent?['#ffe5a1','#e88d46']:w===7||w>20?
+   ['#ece1d9','#9593b0']:['#aaa6c3','#6e6a8f']
+  tone.forEach((color,k)=>span(x,y+k,x+w-1,color))
+  if(w<20)span(x+1,y+1,x+3,accent?'#a44634':'#575775')
+  x+=w
  })
 })
-// Mouse, split buttons, scroll wheel and cable.
-line(424,233,424,226,'#282037');line(424,226,416,219,'#282037')
-line(416,219,416,214,'#282037')
-oval(426,249,13,3,'#2a1b33')
-oval(424,241,9,10,ink)
-oval(424,240,8,9,'#615d80')
-oval(423,239,7,8,'#a4a2c1')
-oval(422,238,6,7,'#d6d1d6')
-oval(420,236,3,4,'#f6e7cf')
-box(424,231,1,8,'#595777');box(417,238,14,1,'#78748c')
-box(423,233,3,5,'#453f5d');box(424,234,1,3,'#cca17d')
+// Shallow shell: the cable leaves the far end, the palm rest faces the viewer.
+line(419,235,414,229,'#241b31');line(414,229,410,221,'#241b31')
+line(410,221,411,215,'#241b31')
+oval(428,246,15,3,'#2a1b33')
+function sprite(x,y,rows,colors){
+ rows.forEach((row,j)=>[...row].forEach((key,i)=>{
+  if(colors[key])box(x+i,y+j,1,1,colors[key])
+ }))
+}
+sprite(414,233,[
+ '....#######',
+ '..##wwwbwww###',
+ '.#wwwwwbwwwwww##',
+ '#wwwwwwbbwwwwwww##',
+ '#wwwwwbgbwwwwwwwww#',
+ '#wlllllbbwwwwwwllls#',
+ '.#wlllsllbblllllllss#',
+ '.#lllslllllbblllllsss#',
+ '..#lsllllllllllllssssd#',
+ '...#lllllllllllssssddd#',
+ '....#sslllllssssssdddd#',
+ '.....##ssssssssdddddd#',
+ '.......##dddddddddd##',
+ '.........##########'
+],{'#':ink,w:'#f5e8d6',l:'#c2bfd0',s:'#8987a8',d:'#524f72',b:'#544f70',g:gold})
 // Stoneware cup, handle, coffee and steam.
 oval(254,236,23,4,'#2d1c32');oval(257,235,13,2,ink)
-oval(241,220,9,9,ink);oval(241,220,8,8,'#c76c38')
-oval(241,219,8,7,'#ffcf72');oval(241,220,5,5,'#844336')
-oval(241,221,4,4,'#50324a')
-box(235,214,4,1,cream)
+sprite(231,211,[
+ '.....#########',
+ '...##wwwwwwww#',
+ '..#wyyyyyyyyy#',
+ '.#wyyo########',
+ '#wyyo#',
+ '#wyo#',
+ '#wyo#',
+ '#wyo#',
+ '#wyo#',
+ '#wyo#',
+ '.#yyo#',
+ '.#yyyo#',
+ '..#yyyo#######',
+ '...#yyyyyyyyy#',
+ '....##oooooooo#',
+ '......#########'
+],{'#':ink,w:cream,y:'#ffbf51',o:'#b7552e'})
 vessel(256,209,234,14,10,['#983f32','#d76736','#f69342','#ffbe50','#ffe29a'])
-oval(256,209,14,4,ink);oval(256,209,13,3,'#fff2c2')
-oval(256,209,11,2,'#a95a36');oval(256,210,10,1,'#52263a')
+// Flat runs at the top and bottom avoid a single protruding center pixel.
+;[8,12,14,14,14,12,8].forEach((r,j)=>{
+ box(256-r,206+j,2*r+1,1,ink)
+ if(j>0&&j<6)box(257-r,206+j,2*r-1,1,'#fff2c2')
+})
+box(247,208,19,1,'#a95a36')
+box(245,209,23,1,'#52263a')
+box(247,210,19,1,'#52263a')
 box(259,209,5,1,'#f4b070')
 for(let i=0;i<2;i++)for(let j=0;j<15;j++){
  const x=251+i*8+Math.round(2*Math.sin(j/3+i))
