@@ -194,7 +194,14 @@ oval(255,222,4,5,'#fff0c5')
 line(257,218,254,222,'#d07c43');line(254,222,254,226,'#d07c43')
 // Potted plant with tapered leaves, a recessed rim and matte ceramic.
 const px=Math.min(445,Math.max(439,right-18))
-for(const [j,r] of [10,16,19,21,21,19,16,10].entries())box(px+3-r,223+j,2*r+1,1,'#2b1c36')
+// Short contact shadow, feathered toward the right in pixel steps.
+for(const [offset,top,widths,tint] of [
+ [3,224,[12,16,18,18,15,10],'#160f2938'],
+ [2,225,[11,15,15,12],'#170f2b59'],
+ [1,226,[12,12,9],'#17112588']
+]){
+ widths.forEach((r,j)=>box(px+offset-r,top+j,2*r+1,1,tint))
+}
 box(px-10,226,21,2,ink)
 vessel(px,206,226,14,10,['#493e62','#69587f','#8977a1','#8977a1','#8977a1'])
 // A thin shaded back lip above the soil.
@@ -268,14 +275,12 @@ leaf(3,191,1,[
  '...esssssssee..',
  '.....eeeeee....'
 ])
-// The front lip overlaps the soil and casts a narrow shadow.
-for(const side of [-1,1]){
- box(px+side*13-1,205,3,3,'#b5a1c2')
- box(px+side*11-1,206,3,3,'#b5a1c2')
+// Keep the near rim two pixels thick, with a single shaded row beneath.
+for(let dx=-14;dx<=14;dx++){
+ const y=Math.abs(dx)>12?205:Math.abs(dx)>10?206:207
+ box(px+dx,y,1,2,'#b5a1c2')
+ box(px+dx,y+2,1,1,Math.abs(dx)>12?ink:'#635374')
 }
-box(px-10,207,21,2,'#b5a1c2')
-box(px-11,209,23,1,'#9984ab')
-box(px-12,210,25,1,'#58496f')
 if(stacked){
  const fade=c.createLinearGradient(0,0,0,94)
  fade.addColorStop(0,'#101229')
