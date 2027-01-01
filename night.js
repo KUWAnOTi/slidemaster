@@ -125,7 +125,7 @@ rows.forEach((row,j)=>{
  })
 })
 // Rounded shell: the cable leaves the far end, the palm rest faces the viewer.
-line(422,232,414,229,'#241b31');line(414,229,410,221,'#241b31')
+line(423,231,414,229,'#241b31');line(414,229,410,221,'#241b31')
 line(410,221,411,215,'#241b31')
 // Keep the contact shadow tight against the lower-right edge.
 box(433,242,4,2,'#392239')
@@ -139,13 +139,13 @@ function sprite(x,y,rows,colors){
 }
 sprite(416,231,[
  '....#######',
- '..##wwbwwww##',
- '.#wwwwbbwwwll#',
- '#wwwwbgbwwwlll#',
- '#wwwwwbgbwwllll#',
- '#wwwwwbbbwwlllll#',
- '#wwwwwwwwwwllllls#',
- '#wwwwwwwwllllllls#',
+ '..##wwwbwww##',
+ '.#wwwwwwbwwll#',
+ '#wwwwwwbgbwlll#',
+ '#wwwwwwwbgbllll#',
+ '#wwwwwwwwbwlllll#',
+ '#wwwwwwwwwbllllls#',
+ '#wwwwwwwwlbllllls#',
  '.#wwwwwwllllllllss#',
  '.#wwwwllllllllllss#',
  '..#llllllllllllsssd#',
