@@ -7,15 +7,21 @@
 <canvas width="480" height="270" aria-hidden="true"></canvas>
 <section id="title"><div class="tag">●　23:00　 /　 プレゼン前夜</div>
 <h1>OFFICE<br><span>MASTER</span></h1>
-<p>明日の朝は、出店をかけた会議。<br>ショートカットを駆使して、<br>制限時間内に資料を仕上げよう！</p>
-<div class="apps" role="group" aria-label="アプリ選択">
-<button data-app="PowerPoint">PowerPoint</button><button data-app="Excel">Excel</button><button data-app="Word">Word</button>
+<h2 class="step"><small>STEP 1 / 2</small>アプリを選ぶ</h2>
+<div class="choices" id="apps">
+<button data-app="PowerPoint"><span>P</span>PowerPoint<small>4 ステージ</small></button>
+<button data-app="Excel"><span>X</span>Excel<small>3 ステージ</small></button>
+<button data-app="Word"><span>W</span>Word<small>2 ステージ</small></button>
 </div>
+</section>
+<section id="stages" hidden>
+<button id="back">← アプリ選択に戻る</button>
+<div id="appName"></div>
+<h2 class="step"><small>STEP 2 / 2</small>ステージを選ぶ</h2>
+<div class="choices" id="level"></div>
 <div class="options">
-<select id="level" aria-label="ステージ選択"></select>
-<select id="os" aria-label="操作環境"><option>Windows</option><option>Mac</option></select></div>
-<button class="primary" id="start">▶　ゲームスタート　 <kbd>Enter</kbd></button>
-<label><input type="checkbox" id="hard"> キーのヒントを隠す</label>
+<select id="os" aria-label="操作環境"><option>Windows</option><option>Mac</option></select>
+<label><input type="checkbox" id="hard"> キーのヒントを隠す</label></div>
 </section>
 <section id="story" hidden>
 <div class="tag" id="stamp"></div><h2 id="chapter"></h2>
@@ -31,7 +37,7 @@
 <section id="prompt" aria-live="polite"></section>
 </main>
 <dialog><form method="dialog"><h2>遊び方</h2>
-<p>アプリとステージを選んで、会議の準備に挑戦。全9ステージです。各課題の対象は自動で選択されます。時間を過ぎても練習を続けられます。</p>
+<p>アプリを選ぶと、そのアプリのステージが表示されます。上下キーで移動し、Enterで決定、Escで前の選択画面に戻れます。全9ステージです。各課題の対象は自動で選択されます。時間を過ぎても練習を続けられます。</p>
 <p><kbd>→</kbd> は順番に、<kbd>＋</kbd> は同時に押します。文章は好きな文字を打つと自動で完成します。Excelの数字と数式は見本どおりに半角で入力します。</p>
 <p>Windows / Mac を自動で選択します。⌘ は Command、⌥ は Option、⇧ は Shift です。Shift は ⇧、矢印は方向キーです。記号は英語配列を基準にしています。リボンのキーはバージョンや言語で異なる場合があります。ブラウザが優先する操作（⌘＋⇧＋N など）は、画面のキーボタンをクリックしてください。</p>
 <button class="primary">閉じる</button></form></dialog>

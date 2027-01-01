@@ -33,30 +33,62 @@ $('#os').selectedIndex=/Mac|iPhone|iPad/.test(navigator.platform)?1:0
 levels.forEach(l=>l.app='PowerPoint')
 levels.push(...practiceLevels)
 let level,mac,deck,tasks,stageNo,lesson
-function chooseApp(app){
- document.querySelectorAll('[data-app]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===app))
- const options=levels.flatMap((l,i)=>l.app===app?[new Option(l.name,i)]:[])
- options.forEach((o,i)=>o.text='0'+(i+1)+'　'+o.text)
- $('#level').replaceChildren(...options)
+const summaries=[
+ 'マスター設定・表紙・スライド追加',
+ '中央揃え・斜体・告知文の入力',
+ '小見出し・下線・ページ作成',
+ '文字色・上付きと下付き・図形の複製',
+ '空白の表に入力・移動・修正',
+ 'フィルター・数式コピー・合計',
+ '絶対参照・集計範囲の修正と検算',
+ '見出し・中央揃え・行間調整',
+ '切り取り・貼り付け・改ページ'
+]
+const appButtons=[...document.querySelectorAll('#apps button')]
+function showPanel(id){
+ for(const section of document.querySelectorAll('#intro section'))section.hidden=section.id!==id
+ $('#intro').hidden=false
+ $('#game').hidden=true
+ $('#home').hidden=id!=='story'
+ document.activeElement.blur()
+ window.scrollTo(0,0)
  paintIntro()
 }
-document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{chooseApp(b.dataset.app);b.blur()})
-chooseApp('PowerPoint')
+function chooseApp(app,restore){
+ $('#appName').textContent=app
+ $('#stages').dataset.program=app
+ const list=$('#level')
+ list.replaceChildren()
+ levels.forEach((item,n)=>{
+  if(item.app!==app)return
+  const button=document.createElement('button')
+  button.dataset.stage=n
+  button.innerHTML=`<span>0${list.childElementCount+1}</span><div>${item.name}<small>${summaries[n]}</small></div>`
+  button.onclick=()=>story(n)
+  list.append(button)
+ })
+ showPanel('stages')
+ if(restore!==undefined)list.querySelector('[data-stage="'+restore+'"]').focus()
+}
+appButtons.forEach(b=>b.onclick=()=>chooseApp(b.dataset.app))
+function backToApps(){
+ showPanel('title')
+ appButtons.find(b=>b.dataset.app===$('#appName').textContent).focus()
+}
+$('#back').onclick=backToApps
 function story(n){
  stageNo=n
  level=levels[n]
- $('#level').value=String(n)
+
  mac=$('#os').selectedIndex===1
  lesson=level.lesson?makeLesson(level,mac):null
  deck=level.pages
- $('#title').hidden=$('#game').hidden=true
- $('#intro').hidden=$('#story').hidden=$('#home').hidden=false
- $('#stamp').textContent=level.stamp+'　 /　 '+level.app+'　0'+($('#level').selectedIndex+1)
+ $('#stamp').textContent=level.stamp+'　 /　 '+level.app+'　0'+levels.slice(0,n+1).filter(l=>l.app===level.app).length
  $('#chapter').textContent=level.chapter
  $('#scene').textContent=level.scene
  $('#message').textContent=level.message
  $('#quota').textContent=level.name+'　'+(lesson?lesson.steps.length+'操作':deck.length+'枚')+'　 /　 '+level.limit+'秒'
- document.activeElement.blur()
+ showPanel('story')
 }
 function buildTasks(){
  tasks=[]
@@ -243,13 +275,10 @@ function result(){
  $('#retry').onclick=start
  $('#advance').onclick=advance
 }
-$('#start').onclick=()=>story(Number($('#level').value))
 $('#go').onclick=start
 $('#home').onclick=home
 function home(){
- $('#game').hidden=$('#home').hidden=$('#story').hidden=true
- $('#intro').hidden=$('#title').hidden=false
- document.activeElement.blur()
+ chooseApp(level.app,stageNo)
 }
 $('#help').onclick=()=>{paused=performance.now();$('dialog').showModal()}
 $('dialog').onclose=()=>{started+=performance.now()-paused;document.activeElement.blur()}
@@ -257,10 +286,24 @@ document.addEventListener('keydown',e=>{
  if($('dialog').open)return
  const k=e.key
  if(!$('#intro').hidden||finished){
-  if(k==='Enter'&&!e.repeat&&!document.activeElement.matches('button,select')){
+  const panel=$('#intro section:not([hidden])')
+  const buttons=panel?[...panel.querySelectorAll('.choices button')]:[]
+  if(k==='Escape'&&!e.repeat){
+   if(panel?.id==='stages')backToApps()
+   else if(panel?.id==='story')home()
+   return
+  }
+  if(document.activeElement.matches('select,input'))return
+  if(buttons.length&&['ArrowUp','ArrowDown'].includes(k)){
    e.preventDefault()
-   if(!$('#title').hidden)story(Number($('#level').value))
-   else if(!$('#story').hidden)start()
+   const i=buttons.indexOf(document.activeElement)
+   const next=k==='ArrowDown'?i+1:i<0?buttons.length-1:i-1
+   buttons[(next+buttons.length)%buttons.length].focus()
+  }
+  if(k==='Enter'&&!e.repeat&&!document.activeElement.matches('button')){
+   e.preventDefault()
+   if(buttons.length)buttons[0].click()
+   else if(panel?.id==='story')start()
    else advance()
   }
   return
