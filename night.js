@@ -127,7 +127,11 @@ rows.forEach((row,j)=>{
 // Rounded shell: the cable leaves the far end, the palm rest faces the viewer.
 line(422,232,414,229,'#241b31');line(414,229,410,221,'#241b31')
 line(410,221,411,215,'#241b31')
-oval(427,247,12,3,'#2a1b33')
+// Keep the contact shadow tight against the lower-right edge.
+box(433,242,4,2,'#392239')
+box(423,244,15,2,'#392239')
+box(425,246,12,2,'#301d34')
+box(427,248,8,1,'#392239')
 function sprite(x,y,rows,colors){
  rows.forEach((row,j)=>[...row].forEach((key,i)=>{
   if(colors[key])box(x+i,y+j,1,1,colors[key])
@@ -136,18 +140,18 @@ function sprite(x,y,rows,colors){
 sprite(416,231,[
  '....#######',
  '..##wwbwwww##',
- '.#wwwwbbwwwww#',
- '#wwwwbgbwwwwww#',
- '#wwwwwbgbwwwwww#',
- '#wwwwwbbbwwwwlll#',
- '#wlllllssllllllls#',
- '#llllllwwwwllllls#',
- '.#lllwwwwwwwllllss#',
- '.#llwwwwwwwwllllss#',
- '..#llwwwwwwlllllssd#',
- '..#slllllllllllsssd#',
- '...#sslllllllssssdd#',
- '....#sssssssssssdd#',
+ '.#wwwwbbwwwwl#',
+ '#wwwwbgbwwwwll#',
+ '#wwwwwbgbwwwlll#',
+ '#wwwwwbbbwwwllll#',
+ '#wwwwwwwwwwwlllls#',
+ '#wwwwwwwwwwllllls#',
+ '.#wwwwwwwwllllllss#',
+ '.#wwwwwwllllllllss#',
+ '..#wwllllllllllsssd#',
+ '..#lllllllllllssssd#',
+ '...#llllllllssssssd#',
+ '....#llllsssssssdd#',
  '.....##ssssssdddd#',
  '.......##dddddd##',
  '.........######'
