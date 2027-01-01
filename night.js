@@ -139,8 +139,8 @@ function sprite(x,y,rows,colors){
 }
 sprite(416,231,[
  '....#######',
- '..##wwbwwww##',
- '.#wwwwwbwwwll#',
+ '..##wbwwwww##',
+ '.#wwwwbwwwwll#',
  '#wwwwwwbgbwlll#',
  '#wwwwwwwbgbllll#',
  '#wwwwwwwwbwlllll#',
