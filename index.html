@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide Master | プレゼン前夜</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong><i>▥</i> SLIDE MASTER</strong><nav><button id="help">？　遊び方</button><button id="home" hidden>タイトルへ</button></nav></header>
+<main id="intro">
+<canvas width="480" height="270" aria-hidden="true"></canvas>
+<section><div class="tag">●　23:00　 /　 プレゼン前夜</div>
+<h1>SLIDE<br><span>MASTER</span></h1>
+<p>明日の朝は、運命のプレゼン。<br>ショートカットを駆使して、<br>制限時間内に資料を仕上げよう！</p>
+<button class="primary" id="start">▶　ゲームスタート　 <kbd>Enter</kbd></button>
+<label><input type="checkbox" id="hard"> キーのヒントを隠す</label>
+</section></main>
+<main id="game" hidden>
+<div class="status"><b id="stage"></b><span id="count"></span><time></time></div>
+<progress></progress>
+<div id="editor"><div id="bar"></div><div class="work"><aside></aside><div id="paper"></div></div></div>
+<section id="prompt" aria-live="polite"></section>
+</main>
+<dialog><form method="dialog"><h2>遊び方</h2>
+<p>制限時間は3分。マスターを設定し、表紙から全5枚を完成させよう。時間を過ぎても練習を続けられます。</p>
+<p><kbd>→</kbd> は順番に、<kbd>＋</kbd> は同時に押します。文字入力では半角英数で好きなキーを打つと、資料の文章に変わります。</p>
+<p>Windows版 PowerPoint の操作を想定しています。リボンのキーはバージョンや言語で異なる場合があります。ブラウザで使えないキーは画面のボタンでも入力できます。</p>
+<button class="primary">閉じる</button></form></dialog>
+<script src="night.js"></script><script src="game.js"></script></body></html>
